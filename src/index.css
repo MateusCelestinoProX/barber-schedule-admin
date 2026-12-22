@@ -84,10 +84,14 @@ button, a, input, select {
   display: flex;
   flex-direction: column;
   padding:
-    max(14px, env(safe-area-inset-top))
-    max(20px, env(safe-area-inset-right))
-    max(26px, env(safe-area-inset-bottom))
-    max(20px, env(safe-area-inset-left));
+    max(12px, env(safe-area-inset-top))
+    max(14px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+}
+.app-container.has-session {
+  height: 100dvh;
+  overflow: hidden;
 }
 
 /* Liquid Glass Login Gate */
@@ -244,15 +248,16 @@ button, a, input, select {
 @keyframes spin { to { transform: rotate(360deg); } }
 .spin { animation: spin 0.9s linear infinite; }
 
-/* Wide Desktop Dashboard Layout — Calendar Dominates Viewport */
+/* Full-Viewport Desktop Dashboard Layout — Zero Dead Margins */
 .admin-wrap {
   width: 100%;
-  max-width: min(1720px, 100%);
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
   flex: 1;
+  min-height: 0;
 }
 
 .glass-box {
@@ -383,16 +388,18 @@ button, a, input, select {
 
 .main-board {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 16px 18px;
+  padding: 14px 16px;
 }
 
-/* Calendar Board — Expanded Dominant Size */
+/* Calendar Board — Fills 100% Remaining Viewport */
 .cal-shell {
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-height: 0;
 }
 
 .cal-toolbar {
@@ -446,9 +453,10 @@ button, a, input, select {
 }
 
 .time-grid-scroll {
+  flex: 1;
+  min-height: 0;
   overflow-x: auto;
   overflow-y: auto;
-  height: clamp(600px, calc(100dvh - 196px), 960px);
   border-radius: 18px;
   border: 1px solid var(--glass-border);
   background: rgba(6, 8, 14, 0.44);
@@ -643,8 +651,8 @@ button, a, input, select {
 .cal-event-block.is-day-wide .cal-event-title { font-size: 14.5px; }
 .cal-event-sub { font-size: 11px; opacity: 0.86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Month View — Expanded Desktop Grid */
-.month-shell { display: flex; flex-direction: column; flex: 1; }
+/* Month View — Full-Viewport Desktop Grid */
+.month-shell { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .month-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -652,6 +660,7 @@ button, a, input, select {
   border-bottom: none;
   border-radius: 16px 16px 0 0;
   background: rgba(11, 13, 22, 0.86);
+  flex-shrink: 0;
 }
 .month-weekday {
   padding: 11px 8px;
@@ -664,16 +673,19 @@ button, a, input, select {
 }
 
 .month-grid {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
   border: 1px solid var(--glass-border);
   border-radius: 0 0 16px 16px;
-  overflow: hidden;
+  overflow-y: auto;
   background: rgba(6, 8, 14, 0.44);
 }
 
 .month-cell {
-  min-height: clamp(122px, 13.5dvh, 168px);
+  min-height: 92px;
   min-width: 0;
   padding: 9px;
   border: none;
@@ -739,7 +751,7 @@ button, a, input, select {
 .month-more { font-size: 10.5px; color: var(--text-muted); padding-left: 4px; }
 
 /* List & Leads Views */
-.list-shell { display: flex; flex-direction: column; gap: 14px; }
+.list-shell { display: flex; flex-direction: column; gap: 14px; flex: 1; min-height: 0; overflow-y: auto; padding-right: 2px; }
 .list-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -869,6 +881,9 @@ button, a, input, select {
       max(10px, env(safe-area-inset-left));
   }
   .app-container.has-session {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
     padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
 
@@ -978,6 +993,7 @@ button, a, input, select {
 
   /* Bigger comfortable calendar height on mobile */
   .time-grid-scroll {
+    flex: none;
     height: calc(100dvh - 280px);
     min-height: 460px;
     border-radius: 15px;
@@ -1000,6 +1016,11 @@ button, a, input, select {
   .cal-event-block.is-day-wide .cal-event-title { font-size: 14.5px; }
 
   /* Mobile Month Grid (Dot Matrix + Day Agenda below!) */
+  .month-grid {
+    flex: none;
+    grid-template-rows: none;
+    overflow: hidden;
+  }
   .month-weekday { font-size: 10.5px; padding: 8px 2px; }
   .month-cell {
     min-height: 54px;

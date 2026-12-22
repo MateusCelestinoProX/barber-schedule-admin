@@ -71,7 +71,15 @@ export function CalendarBoard({
   onJumpToDay: (d: Date) => void;
   onSelectBooking: (b: CalendarBooking) => void;
 }) {
-  const hourPx = isMobile ? HOUR_PX_MOBILE : HOUR_PX_DESKTOP;
+  const [vh, setVh] = useState(() => (typeof window !== 'undefined' ? window.innerHeight : 900));
+  useEffect(() => {
+    const onResize = () => setVh(window.innerHeight);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  const hourPx = isMobile
+    ? HOUR_PX_MOBILE
+    : Math.min(110, Math.max(HOUR_PX_DESKTOP, Math.floor((vh - 260) / HOURS.length)));
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
