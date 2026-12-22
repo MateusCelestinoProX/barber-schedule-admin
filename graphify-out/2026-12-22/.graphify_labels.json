@@ -6,6 +6,6 @@
   "4": "devDependencies",
   "5": "dependencies",
   "6": "scripts",
-  "7": "tsconfig.json",
+  "7": "CalendarBoard.tsx",
   "8": "vite-env.d.ts"
 }

@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import {
   Calendar,
+  CalendarDays,
+  CalendarRange,
   CheckCircle2,
+  Clock,
   ExternalLink,
   Eye,
   EyeOff,
@@ -11,10 +14,11 @@ import {
   MessageCircle,
   RefreshCw,
   Search,
+  Users,
   X,
   XCircle,
 } from 'lucide-react';
-import { CalendarBoard, type CalendarBooking, type CalViewMode } from './CalendarBoard';
+import { CalendarBoard, isSameDay, type CalendarBooking, type CalViewMode } from './CalendarBoard';
 
 interface LeadRow {
   id: string;
@@ -31,6 +35,8 @@ type MainView = CalViewMode | 'list' | 'leads';
 
 const TENANT_SLUG = "barber-schedule";
 const BRAND = "Barber Studio";
+const SITE_URL = "https://barber-studio-schedule.vercel.app/";
+const BOOK_URL = "https://clients-minisites-booking.vercel.app/book/barber-schedule";
 const AVATAR = "/logo-barber.jpg";
 const MOCK_EMAIL = "admin@barberstudio.demo";
 const MOCK_PASS = "admin123";
@@ -47,6 +53,30 @@ const STATUS_STYLE: Record<string, { label: string; bg: string; color: string; b
   completed: { label: 'Concluído', bg: 'rgba(139,92,246,0.18)', color: '#c4b5fd', border: 'rgba(139,92,246,0.5)' },
   cancelled: { label: 'Cancelado', bg: 'rgba(239,68,68,0.16)', color: '#fca5a5', border: 'rgba(239,68,68,0.48)' },
 };
+
+function haptic() {
+  try {
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      navigator.vibrate(8);
+    }
+  } catch {
+    // ignore unsupported vibration API
+  }
+}
+
+function useIsMobile(breakpoint = 768): boolean {
+  const [mobile, setMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= breakpoint : false
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
+    const update = () => setMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, [breakpoint]);
+  return mobile;
+}
 
 function seedBookings(): CalendarBooking[] {
   const now = new Date();
@@ -72,6 +102,8 @@ function seedLeads(): LeadRow[] {
 }
 
 export default function App() {
+  const isMobile = useIsMobile(768);
+
   const [email, setEmail] = useState(MOCK_EMAIL);
   const [password, setPassword] = useState(MOCK_PASS);
   const [showPass, setShowPass] = useState(false);
@@ -81,7 +113,9 @@ export default function App() {
   const [authErr, setAuthErr] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
 
-  const [view, setView] = useState<MainView>('week');
+  const [view, setView] = useState<MainView>(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 768 ? 'day' : 'week'
+  );
   const [cursor, setCursor] = useState<Date>(() => new Date());
   const [statusFilter, setStatusFilter] = useState('all');
   const [query, setQuery] = useState('');
@@ -89,6 +123,7 @@ export default function App() {
   const [bookings, setBookings] = useState<CalendarBooking[]>([]);
   const [leads, setLeads] = useState<LeadRow[]>([]);
   const [selected, setSelected] = useState<CalendarBooking | null>(null);
+  const sheetDragStart = useRef<number | null>(null);
 
   useEffect(() => {
     document.title = sessionEmail ? `${BRAND} · Agenda Admin` : 'Admin Login';
@@ -125,6 +160,7 @@ export default function App() {
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
+    haptic();
     setAuthBusy(true);
     setAuthErr(null);
     const em = email.trim();
@@ -145,6 +181,7 @@ export default function App() {
   }
 
   function handleLogout() {
+    haptic();
     if (sb && isSB) void sb.auth.signOut();
     try { window.sessionStorage.removeItem(SESSION_KEY); } catch {}
     setSessionEmail(null);
@@ -153,7 +190,13 @@ export default function App() {
     setSelected(null);
   }
 
+  function changeView(next: MainView) {
+    haptic();
+    setView(next);
+  }
+
   async function setRowStatus(table: 'minisite_bookings' | 'minisite_leads', id: string, status: string) {
+    haptic();
     if (!sb || !isSB) {
       if (table === 'minisite_bookings') {
         setBookings((p) => p.map((r) => (r.id === id ? { ...r, status } : r)));
@@ -174,8 +217,27 @@ export default function App() {
   const fBookings = useMemo(() => bookings.filter((b) => (statusFilter === 'all' || b.status === statusFilter) && (!q || `${b.guest_name} ${b.guest_phone} ${b.service_name}`.toLowerCase().includes(q))), [bookings, statusFilter, q]);
   const fLeads = useMemo(() => leads.filter((l) => (statusFilter === 'all' || l.status === statusFilter) && (!q || `${l.name} ${l.phone} ${l.service_name} ${l.notes}`.toLowerCase().includes(q))), [leads, statusFilter, q]);
 
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const todayCount = bookings.filter((b) => b.start_at.slice(0, 10) === todayIso).length;
+  const todayCount = useMemo(() => {
+    const now = new Date();
+    return bookings.filter((b) => isSameDay(new Date(b.start_at), now)).length;
+  }, [bookings]);
+  const pendingCount = useMemo(() => bookings.filter((b) => b.status === 'pending').length, [bookings]);
+  const confirmedCount = useMemo(() => bookings.filter((b) => b.status === 'confirmed').length, [bookings]);
+
+  const waLink = (phone: string) => `https://wa.me/55${phone.replace(/\D/g, '').replace(/^55/, '')}`;
+
+  const onSheetTouchStart = (e: React.TouchEvent) => {
+    sheetDragStart.current = e.touches[0]?.clientY ?? null;
+  };
+  const onSheetTouchEnd = (e: React.TouchEvent) => {
+    if (sheetDragStart.current === null) return;
+    const endY = e.changedTouches[0]?.clientY ?? 0;
+    if (endY - sheetDragStart.current > 70) {
+      haptic();
+      setSelected(null);
+    }
+    sheetDragStart.current = null;
+  };
 
   return (
     <div>
@@ -184,7 +246,7 @@ export default function App() {
       <div className="hero-video-scrim" />
       <div className="hero-video-grid" />
 
-      <div className="app-container">
+      <div className={`app-container ${sessionEmail ? 'has-session' : ''}`}>
         {!sessionEmail ? (
           <div className="mcp-login-stage">
             <form onSubmit={handleLogin} className="mcp-login-glass">
@@ -198,15 +260,15 @@ export default function App() {
               </div>
               <div className="field">
                 <label htmlFor="admin-pass">Senha</label>
-                <div style={{ position: 'relative' }}>
-                  <input id="admin-pass" type={showPass ? 'text' : 'password'} required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} style={{ paddingRight: 42 }} />
-                  <button type="button" aria-label={showPass ? 'Ocultar senha' : 'Mostrar senha'} onClick={() => setShowPass((v) => !v)} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'inline-flex', padding: 4 }}>
-                    {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                <div className="password-wrap">
+                  <input id="admin-pass" type={showPass ? 'text' : 'password'} required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                  <button type="button" className="pass-toggle" aria-label={showPass ? 'Ocultar senha' : 'Mostrar senha'} onClick={() => setShowPass((v) => !v)}>
+                    {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
               </div>
               {authErr && <div className="err-banner">{authErr}</div>}
-              <button type="submit" className="btn-primary" disabled={authBusy} style={{ marginTop: 6 }}>
+              <button type="submit" className="btn-primary login-submit" disabled={authBusy}>
                 {authBusy ? 'Entrando...' : 'Entrar'}
               </button>
             </form>
@@ -214,48 +276,74 @@ export default function App() {
         ) : (
           <div className="admin-wrap">
             {/* Top Bar Glass */}
-            <header className="glass-box" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 13 }}>
+            <header className="glass-box admin-header">
+              <div className="brand-cluster">
                 <img src={AVATAR} alt={BRAND} className="brand-avatar" />
-                <div>
-                  <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 22, letterSpacing: '-0.02em' }}>{BRAND}</h1>
-                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{sessionEmail}{!isSB ? ' · demo' : ''}</div>
+                <div className="brand-text">
+                  <h1 className="brand-title">{BRAND}</h1>
+                  <div className="brand-sub">{sessionEmail}{!isSB ? ' · demo' : ''}</div>
                 </div>
               </div>
 
-              <div className="segmented" role="tablist" aria-label="Visualizações">
-                <button type="button" className={`seg-btn ${view === 'day' ? 'is-active' : ''}`} onClick={() => setView('day')}>Dia</button>
-                <button type="button" className={`seg-btn ${view === 'week' ? 'is-active' : ''}`} onClick={() => setView('week')}>7 Dias</button>
-                <button type="button" className={`seg-btn ${view === 'month' ? 'is-active' : ''}`} onClick={() => setView('month')}>Mês</button>
-                <button type="button" className={`seg-btn ${view === 'list' ? 'is-active' : ''}`} onClick={() => setView('list')}>
-                  <List size={12} style={{ verticalAlign: -2, marginRight: 4 }} />Lista
+              {/* Desktop Segmented Switcher */}
+              <div className="segmented desktop-only" role="tablist" aria-label="Visualizações">
+                <button type="button" role="tab" aria-selected={view === 'day'} className={`seg-btn ${view === 'day' ? 'is-active' : ''}`} onClick={() => changeView('day')}>Dia</button>
+                <button type="button" role="tab" aria-selected={view === 'week'} className={`seg-btn ${view === 'week' ? 'is-active' : ''}`} onClick={() => changeView('week')}>7 Dias</button>
+                <button type="button" role="tab" aria-selected={view === 'month'} className={`seg-btn ${view === 'month' ? 'is-active' : ''}`} onClick={() => changeView('month')}>Mês</button>
+                <button type="button" role="tab" aria-selected={view === 'list'} className={`seg-btn ${view === 'list' ? 'is-active' : ''}`} onClick={() => changeView('list')}>
+                  <List size={13} /> Lista
                 </button>
-                <button type="button" className={`seg-btn ${view === 'leads' ? 'is-active' : ''}`} onClick={() => setView('leads')}>Leads ({leads.length})</button>
+                <button type="button" role="tab" aria-selected={view === 'leads'} className={`seg-btn ${view === 'leads' ? 'is-active' : ''}`} onClick={() => changeView('leads')}>Leads ({leads.length})</button>
               </div>
 
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <a href="https://barber-studio-schedule.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn-ghost"><ExternalLink size={14} /> Site</a>
-                <a href="https://clients-minisites-booking.vercel.app/book/barber-schedule" target="_blank" rel="noopener noreferrer" className="btn-ghost"><Calendar size={14} /> Agenda</a>
-                <button type="button" className="icon-btn" title="Atualizar" onClick={() => void loadData()} disabled={loading}><RefreshCw size={15} /></button>
-                <button type="button" className="icon-btn" title="Sair" onClick={handleLogout}><LogOut size={15} /></button>
+              <div className="header-actions">
+                <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost desktop-only"><ExternalLink size={14} /> Site</a>
+                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost desktop-only"><Calendar size={14} /> Agenda</a>
+                <button type="button" className="icon-btn" title="Atualizar" aria-label="Atualizar dados" onClick={() => { haptic(); void loadData(); }} disabled={loading}>
+                  <RefreshCw size={16} className={loading ? 'spin' : ''} />
+                </button>
+                <button type="button" className="icon-btn" title="Sair" aria-label="Sair" onClick={handleLogout}>
+                  <LogOut size={16} />
+                </button>
               </div>
             </header>
 
-            {/* KPIs */}
-            <div className="kpi-grid">
-              <div className="kpi-card"><div className="kpi-label">Agendamentos Hoje</div><div className="kpi-value">{todayCount}</div></div>
-              <div className="kpi-card"><div className="kpi-label">Total na Agenda</div><div className="kpi-value">{bookings.length}</div></div>
-              <div className="kpi-card"><div className="kpi-label">Pendentes</div><div className="kpi-value" style={{ color: '#fcd34d' }}>{bookings.filter((b) => b.status === 'pending').length}</div></div>
-              <div className="kpi-card"><div className="kpi-label">Confirmados</div><div className="kpi-value" style={{ color: '#6ee7b7' }}>{bookings.filter((b) => b.status === 'confirmed').length}</div></div>
+            {/* Mobile Quick External Pills */}
+            {isMobile && (
+              <div className="mobile-quick-links">
+                <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost quick-pill"><ExternalLink size={13} /> Ver Site</a>
+                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost quick-pill"><Calendar size={13} /> Link Agenda</a>
+              </div>
+            )}
+
+            {/* Slim Compact KPI Strip (maximizes calendar height!) */}
+            <div className="kpi-strip">
+              <div className="kpi-pill">
+                <span className="kpi-label">Hoje</span>
+                <span className="kpi-value">{todayCount}</span>
+              </div>
+              <div className="kpi-pill">
+                <span className="kpi-label">Total</span>
+                <span className="kpi-value">{bookings.length}</span>
+              </div>
+              <div className="kpi-pill">
+                <span className="kpi-label">Pendentes</span>
+                <span className="kpi-value" style={{ color: '#fcd34d' }}>{pendingCount}</span>
+              </div>
+              <div className="kpi-pill">
+                <span className="kpi-label">Confirmados</span>
+                <span className="kpi-value" style={{ color: '#6ee7b7' }}>{confirmedCount}</span>
+              </div>
             </div>
 
-            {/* Main Content */}
-            <section className="glass-box">
+            {/* Main Calendar / List Panel */}
+            <section className="glass-box main-board">
               {view === 'day' || view === 'week' || view === 'month' ? (
                 <CalendarBoard
                   mode={view}
                   cursor={cursor}
                   bookings={bookings}
+                  isMobile={isMobile}
                   onChangeCursor={setCursor}
                   onJumpToDay={(d) => {
                     setCursor(d);
@@ -264,17 +352,17 @@ export default function App() {
                   onSelectBooking={setSelected}
                 />
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'space-between' }}>
-                    <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 19 }}>
-                      {view === 'list' ? `Todos os Agendamentos (${fBookings.length})` : `Leads & Briefings (${fLeads.length})`}
+                <div className="list-shell">
+                  <div className="list-toolbar">
+                    <h2 className="list-title">
+                      {view === 'list' ? `Agendamentos (${fBookings.length})` : `Leads & Briefings (${fLeads.length})`}
                     </h2>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-                      <div style={{ position: 'relative' }}>
-                        <Search size={14} style={{ position: 'absolute', left: 10, top: 10, color: 'var(--text-muted)' }} />
-                        <input type="search" placeholder="Buscar..." value={query} onChange={(e) => setQuery(e.target.value)} style={{ width: 220, padding: '8px 12px 8px 32px', borderRadius: 11, background: 'rgba(6,8,14,0.74)', border: '1px solid var(--glass-border-strong)', color: '#fff', fontSize: 13, outline: 'none' }} />
+                    <div className="list-filters">
+                      <div className="search-wrap">
+                        <Search size={15} className="search-icon" />
+                        <input type="search" placeholder="Buscar..." value={query} onChange={(e) => setQuery(e.target.value)} className="search-input" />
                       </div>
-                      <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ padding: '8px 12px', borderRadius: 11, background: 'rgba(6,8,14,0.74)', border: '1px solid var(--glass-border-strong)', color: '#fff', fontSize: 13 }}>
+                      <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="filter-select" aria-label="Filtrar status">
                         <option value="all">Todos</option>
                         <option value="new">Novo</option>
                         <option value="pending">Pendente</option>
@@ -286,20 +374,26 @@ export default function App() {
                   </div>
 
                   {view === 'list' ? (
-                    fBookings.length === 0 ? <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>Nenhum agendamento encontrado.</p> : (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    fBookings.length === 0 ? <p className="empty-state">Nenhum agendamento encontrado.</p> : (
+                      <div className="cards-stack">
                         {fBookings.map((b) => {
                           const st = STATUS_STYLE[b.status] ?? STATUS_STYLE.pending;
                           return (
-                            <div key={b.id} className="row-card" style={{ cursor: 'pointer' }} onClick={() => setSelected(b)}>
-                              <div>
-                                <div style={{ fontWeight: 700, fontSize: 14.5, color: '#fff' }}>{b.guest_name} <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>· {b.service_name}</span></div>
-                                <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', marginTop: 2 }}>{new Date(b.start_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })} · {b.guest_phone}{b.notes ? ` · ${b.notes}` : ''}</div>
+                            <div key={b.id} className="row-card" onClick={() => { haptic(); setSelected(b); }}>
+                              <div className="row-card-main">
+                                <div className="row-card-head">
+                                  <span className="row-card-name">{b.guest_name}</span>
+                                  <span className="status-badge" style={{ background: st.bg, color: st.color, border: `1px solid ${st.border}` }}>{st.label}</span>
+                                </div>
+                                <div className="row-card-service">{b.service_name}</div>
+                                <div className="row-card-meta">
+                                  <Clock size={12} /> {new Date(b.start_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })} · {b.guest_phone}{b.notes ? ` · ${b.notes}` : ''}
+                                </div>
                               </div>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }} onClick={(e) => e.stopPropagation()}>
-                                <span className="status-badge" style={{ background: st.bg, color: st.color, border: `1px solid ${st.border}` }}>{st.label}</span>
-                                <button type="button" className="icon-btn" title="Confirmar" onClick={() => void setRowStatus('minisite_bookings', b.id, 'confirmed')}><CheckCircle2 size={15} /></button>
-                                <button type="button" className="icon-btn" title="Cancelar" onClick={() => void setRowStatus('minisite_bookings', b.id, 'cancelled')}><XCircle size={15} /></button>
+                              <div className="row-card-actions" onClick={(e) => e.stopPropagation()}>
+                                <a href={waLink(b.guest_phone)} target="_blank" rel="noopener noreferrer" className="icon-btn" title="WhatsApp" aria-label="Abrir WhatsApp"><MessageCircle size={16} /></a>
+                                <button type="button" className="icon-btn" title="Confirmar" aria-label="Confirmar" onClick={() => void setRowStatus('minisite_bookings', b.id, 'confirmed')}><CheckCircle2 size={16} /></button>
+                                <button type="button" className="icon-btn" title="Cancelar" aria-label="Cancelar" onClick={() => void setRowStatus('minisite_bookings', b.id, 'cancelled')}><XCircle size={16} /></button>
                               </div>
                             </div>
                           );
@@ -307,21 +401,26 @@ export default function App() {
                       </div>
                     )
                   ) : (
-                    fLeads.length === 0 ? <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>Nenhum lead encontrado.</p> : (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    fLeads.length === 0 ? <p className="empty-state">Nenhum lead encontrado.</p> : (
+                      <div className="cards-stack">
                         {fLeads.map((l) => {
                           const st = STATUS_STYLE[l.status] ?? STATUS_STYLE.new;
                           return (
                             <div key={l.id} className="row-card">
-                              <div>
-                                <div style={{ fontWeight: 700, fontSize: 14.5, color: '#fff' }}>{l.name} <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>· {l.service_name}</span></div>
-                                <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', marginTop: 2 }}>{l.phone}{l.preferred_date ? ` · ${l.preferred_date} ${l.preferred_time || ''}` : ''}{l.notes ? ` · ${l.notes}` : ''}</div>
+                              <div className="row-card-main">
+                                <div className="row-card-head">
+                                  <span className="row-card-name">{l.name}</span>
+                                  <span className="status-badge" style={{ background: st.bg, color: st.color, border: `1px solid ${st.border}` }}>{st.label}</span>
+                                </div>
+                                <div className="row-card-service">{l.service_name}</div>
+                                <div className="row-card-meta">
+                                  {l.phone}{l.preferred_date ? ` · ${l.preferred_date} ${l.preferred_time || ''}` : ''}{l.notes ? ` · ${l.notes}` : ''}
+                                </div>
                               </div>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                                <span className="status-badge" style={{ background: st.bg, color: st.color, border: `1px solid ${st.border}` }}>{st.label}</span>
-                                <a href={`https://wa.me/55${l.phone.replace(/^55/, '')}`} target="_blank" rel="noopener noreferrer" className="icon-btn" title="WhatsApp"><MessageCircle size={15} /></a>
-                                <button type="button" className="icon-btn" title="Confirmar" onClick={() => void setRowStatus('minisite_leads', l.id, 'confirmed')}><CheckCircle2 size={15} /></button>
-                                <button type="button" className="icon-btn" title="Cancelar" onClick={() => void setRowStatus('minisite_leads', l.id, 'cancelled')}><XCircle size={15} /></button>
+                              <div className="row-card-actions">
+                                <a href={waLink(l.phone)} target="_blank" rel="noopener noreferrer" className="icon-btn" title="WhatsApp" aria-label="Abrir WhatsApp"><MessageCircle size={16} /></a>
+                                <button type="button" className="icon-btn" title="Confirmar" aria-label="Confirmar" onClick={() => void setRowStatus('minisite_leads', l.id, 'confirmed')}><CheckCircle2 size={16} /></button>
+                                <button type="button" className="icon-btn" title="Cancelar" aria-label="Cancelar" onClick={() => void setRowStatus('minisite_leads', l.id, 'cancelled')}><XCircle size={16} /></button>
                               </div>
                             </div>
                           );
@@ -336,34 +435,72 @@ export default function App() {
         )}
       </div>
 
-      {/* Event Detail Glass Modal */}
+      {/* Mobile Bottom Tab Bar (Thumb Zone) */}
+      {sessionEmail && (
+        <nav className="mobile-tabbar" aria-label="Navegação principal">
+          <button type="button" className={`mtab ${view === 'day' ? 'is-active' : ''}`} aria-current={view === 'day' ? 'page' : undefined} onClick={() => changeView('day')}>
+            <Calendar size={20} />
+            <span>Dia</span>
+          </button>
+          <button type="button" className={`mtab ${view === 'week' ? 'is-active' : ''}`} aria-current={view === 'week' ? 'page' : undefined} onClick={() => changeView('week')}>
+            <CalendarRange size={20} />
+            <span>7 Dias</span>
+          </button>
+          <button type="button" className={`mtab ${view === 'month' ? 'is-active' : ''}`} aria-current={view === 'month' ? 'page' : undefined} onClick={() => changeView('month')}>
+            <CalendarDays size={20} />
+            <span>Mês</span>
+          </button>
+          <button type="button" className={`mtab ${view === 'list' ? 'is-active' : ''}`} aria-current={view === 'list' ? 'page' : undefined} onClick={() => changeView('list')}>
+            <List size={20} />
+            <span>Lista</span>
+          </button>
+          <button type="button" className={`mtab ${view === 'leads' ? 'is-active' : ''}`} aria-current={view === 'leads' ? 'page' : undefined} onClick={() => changeView('leads')}>
+            <span className="mtab-icon-wrap">
+              <Users size={20} />
+              {leads.length > 0 && <span className="mtab-badge">{leads.length}</span>}
+            </span>
+            <span>Leads</span>
+          </button>
+        </nav>
+      )}
+
+      {/* Event Detail Modal (Desktop) / Bottom Sheet (Mobile) */}
       {selected && (
         <div className="modal-backdrop" onClick={() => setSelected(null)}>
-          <div className="modal-glass" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 14 }}>
+          <div
+            className="modal-glass"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="event-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            onTouchStart={onSheetTouchStart}
+            onTouchEnd={onSheetTouchEnd}
+          >
+            <div className="sheet-handle" aria-hidden="true" />
+            <div className="modal-head">
               <div>
                 <span className="status-badge" style={{ background: (STATUS_STYLE[selected.status] ?? STATUS_STYLE.pending).bg, color: (STATUS_STYLE[selected.status] ?? STATUS_STYLE.pending).color, border: `1px solid ${(STATUS_STYLE[selected.status] ?? STATUS_STYLE.pending).border}` }}>
                   {(STATUS_STYLE[selected.status] ?? STATUS_STYLE.pending).label}
                 </span>
-                <h2 style={{ margin: '10px 0 2px', fontFamily: 'var(--font-display)', fontSize: 22 }}>{selected.guest_name}</h2>
-                <div style={{ fontSize: 13.5, color: 'var(--text-secondary)' }}>{selected.service_name}</div>
+                <h2 id="event-modal-title" className="modal-title">{selected.guest_name}</h2>
+                <div className="modal-service">{selected.service_name}</div>
               </div>
-              <button type="button" className="icon-btn" onClick={() => setSelected(null)}><X size={16} /></button>
+              <button type="button" className="icon-btn" aria-label="Fechar" onClick={() => setSelected(null)}><X size={18} /></button>
             </div>
 
-            <div style={{ padding: 14, borderRadius: 14, background: 'rgba(255,255,255,0.05)', border: '1px solid var(--glass-border)', fontSize: 13, lineHeight: 1.6, marginBottom: 16 }}>
+            <div className="modal-info-box">
               <div><strong>Data/Hora:</strong> {new Date(selected.start_at).toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'short' })} – {new Date(selected.end_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</div>
               <div><strong>WhatsApp:</strong> {selected.guest_phone}</div>
               {selected.notes && <div><strong>Obs:</strong> {selected.notes}</div>}
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 10 }}>
-              <button type="button" className="btn-ghost" onClick={() => void setRowStatus('minisite_bookings', selected.id, 'confirmed')}><CheckCircle2 size={14} /> Confirmar</button>
-              <button type="button" className="btn-ghost" onClick={() => void setRowStatus('minisite_bookings', selected.id, 'completed')}>Concluir</button>
-              <button type="button" className="btn-ghost" onClick={() => void setRowStatus('minisite_bookings', selected.id, 'cancelled')}><XCircle size={14} /> Cancelar</button>
+            <div className="modal-actions-grid">
+              <button type="button" className="btn-ghost modal-action-btn" onClick={() => void setRowStatus('minisite_bookings', selected.id, 'confirmed')}><CheckCircle2 size={15} /> Confirmar</button>
+              <button type="button" className="btn-ghost modal-action-btn" onClick={() => void setRowStatus('minisite_bookings', selected.id, 'completed')}>Concluir</button>
+              <button type="button" className="btn-ghost modal-action-btn" onClick={() => void setRowStatus('minisite_bookings', selected.id, 'cancelled')}><XCircle size={15} /> Cancelar</button>
             </div>
-            <a href={`https://wa.me/55${selected.guest_phone.replace(/^55/, '')}`} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ textDecoration: 'none' }}>
-              <MessageCircle size={16} /> Abrir no WhatsApp
+            <a href={waLink(selected.guest_phone)} target="_blank" rel="noopener noreferrer" className="btn-primary modal-wa-btn">
+              <MessageCircle size={18} /> Abrir no WhatsApp
             </a>
           </div>
         </div>
