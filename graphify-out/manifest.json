@@ -1,0 +1,50 @@
+{
+  "package.json": {
+    "mtime": 1797973279.7784474,
+    "seen": 1797973313.3903959,
+    "ast_hash": "1e898bbb769cf3e681bd8e02a0bd487c",
+    "semantic_hash": ""
+  },
+  "src/App.tsx": {
+    "mtime": 1797973279.779306,
+    "seen": 1797973313.390404,
+    "ast_hash": "970dc2ba9a5ca6f7f99377b500a8f3fe",
+    "semantic_hash": ""
+  },
+  "src/main.tsx": {
+    "mtime": 1797973279.7792003,
+    "seen": 1797973313.390409,
+    "ast_hash": "2c028e13701e2d9055f00ed83affc42e",
+    "semantic_hash": ""
+  },
+  "src/vite-env.d.ts": {
+    "mtime": 1797973279.778877,
+    "seen": 1797973313.390412,
+    "ast_hash": "0352474ba2918efe13895edbc3780d94",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1797973279.7785494,
+    "seen": 1797973313.3904152,
+    "ast_hash": "bb6f869374913ae04e00d60127fb093d",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1797973279.7787187,
+    "seen": 1797973313.3904169,
+    "ast_hash": "8aa6fa8018ff800ad14aff5afcaeef17",
+    "semantic_hash": ""
+  },
+  "vite.config.ts": {
+    "mtime": 1797973279.7786295,
+    "seen": 1797973313.39042,
+    "ast_hash": "7498d1975869f5de8b2579b686b8c46c",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1797973279.778803,
+    "seen": 1797973313.390422,
+    "ast_hash": "8b8255873f4fb2753a52d96c1bf67653",
+    "semantic_hash": ""
+  }
+}
