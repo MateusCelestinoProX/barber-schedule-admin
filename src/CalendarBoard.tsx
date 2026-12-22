@@ -230,6 +230,7 @@ export function CalendarBoard({
                   const endM = Math.max(startM + 30, enDt.getHours() * 60 + enDt.getMinutes());
                   const top = Math.max(0, ((startM - START_HOUR * 60) / 60) * hourPx);
                   const height = Math.max(isMobile ? 42 : 36, ((endM - startM) / 60) * hourPx - 3);
+                  const isCompact = !isSingleDay && height < 44;
                   const col = STATUS_COLORS[b.status] ?? STATUS_COLORS.pending;
                   const timeStr = stDt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
                   const endStr = enDt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -237,29 +238,38 @@ export function CalendarBoard({
                     <button
                       key={b.id}
                       type="button"
-                      className={`cal-event-block ${isSingleDay ? 'is-day-wide' : ''}`}
+                      className={`cal-event-block ${isSingleDay ? 'is-day-wide' : ''} ${isCompact ? 'is-compact' : ''}`}
                       style={{ top, height, background: col.bg, borderColor: col.border }}
                       onClick={() => {
                         haptic();
                         onSelectBooking(b);
                       }}
                     >
-                      <div className="cal-event-top">
-                        <span className="cal-event-time" style={{ color: col.text }}>
-                          {isSingleDay ? `${timeStr} – ${endStr}` : timeStr}
-                        </span>
-                        {isSingleDay && (
-                          <span className="cal-event-dot-label" style={{ color: col.text }}>
-                            {col.label}
-                          </span>
-                        )}
-                      </div>
-                      <div className="cal-event-title">{b.guest_name}</div>
-                      {(height >= 50 || isSingleDay) && (
-                        <div className="cal-event-sub" style={{ color: col.text }}>
-                          {b.service_name}
-                          {isSingleDay && b.notes ? ` · ${b.notes}` : ''}
+                      {isCompact ? (
+                        <div className="cal-event-inline">
+                          <span className="cal-event-time" style={{ color: col.text }}>{timeStr}</span>
+                          <span className="cal-event-title">{b.guest_name}</span>
                         </div>
+                      ) : (
+                        <>
+                          <div className="cal-event-top">
+                            <span className="cal-event-time" style={{ color: col.text }}>
+                              {isSingleDay ? `${timeStr} – ${endStr}` : timeStr}
+                            </span>
+                            {isSingleDay && (
+                              <span className="cal-event-dot-label" style={{ color: col.text }}>
+                                {col.label}
+                              </span>
+                            )}
+                          </div>
+                          <div className="cal-event-title">{b.guest_name}</div>
+                          {(height >= 50 || isSingleDay) && (
+                            <div className="cal-event-sub" style={{ color: col.text }}>
+                              {b.service_name}
+                              {isSingleDay && b.notes ? ` · ${b.notes}` : ''}
+                            </div>
+                          )}
+                        </>
                       )}
                     </button>
                   );
