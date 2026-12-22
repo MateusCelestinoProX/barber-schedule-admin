@@ -4,19 +4,6 @@
   "graph": {},
   "nodes": [
     {
-      "id": "src_app_bookingrow",
-      "label": "BookingRow",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "App.tsx",
-      "file_type": "code",
-      "norm_label": "bookingrow",
-      "source_file": "src/App.tsx",
-      "source_location": "L5"
-    },
-    {
       "id": "src_app_leadrow",
       "label": "LeadRow",
       "_callable": true,
@@ -27,7 +14,46 @@
       "file_type": "code",
       "norm_label": "leadrow",
       "source_file": "src/App.tsx",
-      "source_location": "L6"
+      "source_location": "L19"
+    },
+    {
+      "id": "src_app_mainview",
+      "label": "MainView",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "App.tsx",
+      "file_type": "code",
+      "norm_label": "mainview",
+      "source_file": "src/App.tsx",
+      "source_location": "L30"
+    },
+    {
+      "id": "src_calendarboard_calviewmode",
+      "label": "CalViewMode",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "App.tsx",
+      "file_type": "code",
+      "norm_label": "calviewmode",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_calendarboard_calendarbooking",
+      "label": "CalendarBooking",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CalendarBoard.tsx",
+      "file_type": "code",
+      "norm_label": "calendarbooking",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L4"
     },
     {
       "id": "src_app_app",
@@ -39,7 +65,7 @@
       "file_type": "code",
       "norm_label": "app()",
       "source_file": "src/App.tsx",
-      "source_location": "L40"
+      "source_location": "L74"
     },
     {
       "id": "src_app_app_handlelogin",
@@ -51,7 +77,7 @@
       "file_type": "code",
       "norm_label": "handlelogin()",
       "source_file": "src/App.tsx",
-      "source_location": "L89"
+      "source_location": "L126"
     },
     {
       "id": "src_app_app_handlelogout",
@@ -63,7 +89,7 @@
       "file_type": "code",
       "norm_label": "handlelogout()",
       "source_file": "src/App.tsx",
-      "source_location": "L110"
+      "source_location": "L147"
     },
     {
       "id": "src_app_app_setrowstatus",
@@ -75,7 +101,7 @@
       "file_type": "code",
       "norm_label": "setrowstatus()",
       "source_file": "src/App.tsx",
-      "source_location": "L118"
+      "source_location": "L156"
     },
     {
       "id": "src_app_seedbookings",
@@ -87,7 +113,7 @@
       "file_type": "code",
       "norm_label": "seedbookings()",
       "source_file": "src/App.tsx",
-      "source_location": "L26"
+      "source_location": "L51"
     },
     {
       "id": "src_app_seedleads",
@@ -99,7 +125,55 @@
       "file_type": "code",
       "norm_label": "seedleads()",
       "source_file": "src/App.tsx",
-      "source_location": "L35"
+      "source_location": "L69"
+    },
+    {
+      "id": "src_calendarboard_calendarboard",
+      "label": "CalendarBoard()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CalendarBoard.tsx",
+      "file_type": "code",
+      "norm_label": "calendarboard()",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L43"
+    },
+    {
+      "id": "src_calendarboard_issameday",
+      "label": "isSameDay()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CalendarBoard.tsx",
+      "file_type": "code",
+      "norm_label": "issameday()",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L34"
+    },
+    {
+      "id": "src_calendarboard_startofday",
+      "label": "startOfDay()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CalendarBoard.tsx",
+      "file_type": "code",
+      "norm_label": "startofday()",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L31"
+    },
+    {
+      "id": "src_calendarboard_startofweek",
+      "label": "startOfWeek()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CalendarBoard.tsx",
+      "file_type": "code",
+      "norm_label": "startofweek()",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L37"
     },
     {
       "id": "src_app",
@@ -121,7 +195,7 @@
       "file_type": "code",
       "norm_label": "issb",
       "source_file": "src/App.tsx",
-      "source_location": "L15"
+      "source_location": "L40"
     },
     {
       "id": "src_app_status_style",
@@ -132,7 +206,7 @@
       "file_type": "code",
       "norm_label": "status_style",
       "source_file": "src/App.tsx",
-      "source_location": "L18"
+      "source_location": "L43"
     },
     {
       "id": "src_main",
@@ -144,17 +218,6 @@
       "norm_label": "main.tsx",
       "source_file": "src/main.tsx",
       "source_location": "L1"
-    },
-    {
-      "id": "ref_lucide_react",
-      "label": "lucide-react",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "App.tsx",
-      "file_type": "concept",
-      "norm_label": "lucide-react",
-      "source_file": "package.json",
-      "source_location": "L13"
     },
     {
       "id": "ref_react",
@@ -177,6 +240,17 @@
       "norm_label": "@supabase/supabase-js",
       "source_file": "package.json",
       "source_location": "L12"
+    },
+    {
+      "id": "tsconfig",
+      "label": "tsconfig.json",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "compilerOptions",
+      "file_type": "code",
+      "norm_label": "tsconfig.json",
+      "source_file": "tsconfig.json",
+      "source_location": "L1"
     },
     {
       "id": "tsconfig_compileroptions",
@@ -342,6 +416,17 @@
       "norm_label": "target",
       "source_file": "tsconfig.json",
       "source_location": "L3"
+    },
+    {
+      "id": "tsconfig_include",
+      "label": "include",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "compilerOptions",
+      "file_type": "code",
+      "norm_label": "include",
+      "source_file": "tsconfig.json",
+      "source_location": "L22"
     },
     {
       "id": "package",
@@ -718,26 +803,70 @@
       "source_location": "L9"
     },
     {
-      "id": "tsconfig",
-      "label": "tsconfig.json",
+      "id": "src_calendarboard",
+      "label": "CalendarBoard.tsx",
       "_origin": "ast",
       "community": 7,
-      "community_name": "tsconfig.json",
+      "community_name": "CalendarBoard.tsx",
       "file_type": "code",
-      "norm_label": "tsconfig.json",
-      "source_file": "tsconfig.json",
+      "norm_label": "calendarboard.tsx",
+      "source_file": "src/CalendarBoard.tsx",
       "source_location": "L1"
     },
     {
-      "id": "tsconfig_include",
-      "label": "include",
+      "id": "src_calendarboard_hours",
+      "label": "HOURS",
       "_origin": "ast",
       "community": 7,
-      "community_name": "tsconfig.json",
+      "community_name": "CalendarBoard.tsx",
       "file_type": "code",
-      "norm_label": "include",
-      "source_file": "tsconfig.json",
+      "norm_label": "hours",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L20"
+    },
+    {
+      "id": "src_calendarboard_months",
+      "label": "MONTHS",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CalendarBoard.tsx",
+      "file_type": "code",
+      "norm_label": "months",
+      "source_file": "src/CalendarBoard.tsx",
       "source_location": "L22"
+    },
+    {
+      "id": "src_calendarboard_status_colors",
+      "label": "STATUS_COLORS",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CalendarBoard.tsx",
+      "file_type": "code",
+      "norm_label": "status_colors",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L24"
+    },
+    {
+      "id": "src_calendarboard_weekdays",
+      "label": "WEEKDAYS",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CalendarBoard.tsx",
+      "file_type": "code",
+      "norm_label": "weekdays",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L21"
+    },
+    {
+      "id": "ref_lucide_react",
+      "label": "lucide-react",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "CalendarBoard.tsx",
+      "file_type": "concept",
+      "norm_label": "lucide-react",
+      "source_file": "package.json",
+      "source_location": "L13"
     },
     {
       "id": "src_vite_env_d",
@@ -761,7 +890,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L70",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -773,7 +902,55 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L71",
+      "source_location": "L108",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard_calendarboard",
+      "target": "src_calendarboard_issameday",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L105",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard_calendarboard",
+      "target": "src_calendarboard_startofday",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard_calendarboard",
+      "target": "src_calendarboard_startofweek",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard_startofweek",
+      "target": "src_calendarboard_startofday",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L38",
       "weight": 1.0
     },
     {
@@ -785,7 +962,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L118",
+      "source_location": "L156",
       "weight": 1.0
     },
     {
@@ -897,6 +1074,42 @@
       "weight": 1.0
     },
     {
+      "source": "src_app",
+      "target": "src_calendarboard_calendarboard",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_calendarboard_calendarbooking",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_calendarboard_calviewmode",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
       "source": "src_main",
       "target": "src_app_app",
       "relation": "imports",
@@ -922,6 +1135,18 @@
     },
     {
       "source": "src_app",
+      "target": "src_calendarboard",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
       "target": "ref_supabase_supabase_js",
       "relation": "imports_from",
       "_origin": "ast",
@@ -942,6 +1167,30 @@
       "context": "import",
       "source_file": "src/App.tsx",
       "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -1203,51 +1452,29 @@
     },
     {
       "source": "src_app",
+      "target": "src_app_leadrow",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.tsx",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_app_mainview",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.tsx",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
       "target": "src_app_issb",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/App.tsx",
-      "source_location": "L15",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app",
-      "target": "src_app_status_style",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/App.tsx",
-      "source_location": "L18",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app",
-      "target": "src_app_seedbookings",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/App.tsx",
-      "source_location": "L26",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app",
-      "target": "src_app_seedleads",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/App.tsx",
-      "source_location": "L35",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app",
-      "target": "src_app_app",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -1258,35 +1485,46 @@
     },
     {
       "source": "src_app",
-      "target": "src_app_bookingrow",
+      "target": "src_app_status_style",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L5",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
       "source": "src_app",
-      "target": "src_app_leadrow",
+      "target": "src_app_seedbookings",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L6",
+      "source_location": "L51",
       "weight": 1.0
     },
     {
-      "source": "src_app_app",
-      "target": "src_app_app_handlelogout",
+      "source": "src_app",
+      "target": "src_app_seedleads",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L110",
+      "source_location": "L69",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_app_app",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.tsx",
+      "source_location": "L74",
       "weight": 1.0
     },
     {
@@ -1297,7 +1535,128 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L89",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app",
+      "target": "src_app_app_handlelogout",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.tsx",
+      "source_location": "L147",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_calviewmode",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_hours",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_weekdays",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_months",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_status_colors",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_startofday",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_issameday",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_startofweek",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_calendarbooking",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_calendarboard",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
@@ -1543,5 +1902,6 @@
       "weight": 1.0
     }
   ],
-  "hyperedges": []
+  "hyperedges": [],
+  "built_at_commit": "598d0fa5e13501ea52a3544177aaeb2b131a4317"
 }

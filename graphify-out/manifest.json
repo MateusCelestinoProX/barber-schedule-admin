@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1797973279.779306,
-    "seen": 1797973313.390404,
-    "ast_hash": "970dc2ba9a5ca6f7f99377b500a8f3fe",
+    "mtime": 1797973929.5633142,
+    "seen": 1797973971.410933,
+    "ast_hash": "6292cb01ff392088e9ec74588a157975",
     "semantic_hash": ""
   },
   "src/main.tsx": {
@@ -45,6 +45,24 @@
     "mtime": 1797973279.778803,
     "seen": 1797973313.390422,
     "ast_hash": "8b8255873f4fb2753a52d96c1bf67653",
+    "semantic_hash": ""
+  },
+  "src/CalendarBoard.tsx": {
+    "mtime": 1797973929.561453,
+    "seen": 1797973971.410939,
+    "ast_hash": "89a1083e8800db74961561a5d5e25d0c",
+    "semantic_hash": ""
+  },
+  "public/logo-barber.jpg": {
+    "mtime": 1797973864.966088,
+    "seen": 1797973971.410969,
+    "ast_hash": "5be7392a650d31e3a34e603fcc169216",
+    "semantic_hash": ""
+  },
+  "public/bg-video.mp4": {
+    "mtime": 1797973864.9610744,
+    "seen": 1797973971.4109728,
+    "ast_hash": "87ba7e541967dcdd4ed39815de178e08",
     "semantic_hash": ""
   }
 }
