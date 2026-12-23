@@ -14,7 +14,7 @@
       "file_type": "code",
       "norm_label": "leadrow",
       "source_file": "src/App.tsx",
-      "source_location": "L23"
+      "source_location": "L32"
     },
     {
       "id": "src_app_mainview",
@@ -27,7 +27,7 @@
       "file_type": "code",
       "norm_label": "mainview",
       "source_file": "src/App.tsx",
-      "source_location": "L34"
+      "source_location": "L43"
     },
     {
       "id": "src_calendarboard_calendarbooking",
@@ -35,12 +35,12 @@
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 7,
-      "community_name": "CalendarBoard.tsx",
+      "community": 0,
+      "community_name": "App.tsx",
       "file_type": "code",
       "norm_label": "calendarbooking",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L4"
+      "source_location": "L5"
     },
     {
       "id": "src_calendarboard_calviewmode",
@@ -48,12 +48,38 @@
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 7,
-      "community_name": "CalendarBoard.tsx",
+      "community": 0,
+      "community_name": "App.tsx",
       "file_type": "code",
       "norm_label": "calviewmode",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L15"
+      "source_location": "L16"
+    },
+    {
+      "id": "src_scheduleconfig_scheduleconfig",
+      "label": "ScheduleConfig",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "scheduleconfig",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L3"
+    },
+    {
+      "id": "src_scheduleconfig_slotinterval",
+      "label": "SlotInterval",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "slotinterval",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L1"
     },
     {
       "id": "src_app_app",
@@ -65,7 +91,7 @@
       "file_type": "code",
       "norm_label": "app()",
       "source_file": "src/App.tsx",
-      "source_location": "L104"
+      "source_location": "L113"
     },
     {
       "id": "src_app_app_changeview",
@@ -77,7 +103,7 @@
       "file_type": "code",
       "norm_label": "changeview()",
       "source_file": "src/App.tsx",
-      "source_location": "L193"
+      "source_location": "L214"
     },
     {
       "id": "src_app_app_handlelogin",
@@ -89,7 +115,7 @@
       "file_type": "code",
       "norm_label": "handlelogin()",
       "source_file": "src/App.tsx",
-      "source_location": "L161"
+      "source_location": "L182"
     },
     {
       "id": "src_app_app_handlelogout",
@@ -101,7 +127,19 @@
       "file_type": "code",
       "norm_label": "handlelogout()",
       "source_file": "src/App.tsx",
-      "source_location": "L183"
+      "source_location": "L204"
+    },
+    {
+      "id": "src_app_app_handlesavescheduleconfig",
+      "label": "handleSaveScheduleConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "App.tsx",
+      "file_type": "code",
+      "norm_label": "handlesavescheduleconfig()",
+      "source_file": "src/App.tsx",
+      "source_location": "L219"
     },
     {
       "id": "src_app_app_setrowstatus",
@@ -113,7 +151,7 @@
       "file_type": "code",
       "norm_label": "setrowstatus()",
       "source_file": "src/App.tsx",
-      "source_location": "L198"
+      "source_location": "L246"
     },
     {
       "id": "src_app_haptic",
@@ -125,7 +163,7 @@
       "file_type": "code",
       "norm_label": "haptic()",
       "source_file": "src/App.tsx",
-      "source_location": "L57"
+      "source_location": "L66"
     },
     {
       "id": "src_app_seedbookings",
@@ -137,7 +175,7 @@
       "file_type": "code",
       "norm_label": "seedbookings()",
       "source_file": "src/App.tsx",
-      "source_location": "L81"
+      "source_location": "L90"
     },
     {
       "id": "src_app_seedleads",
@@ -149,7 +187,7 @@
       "file_type": "code",
       "norm_label": "seedleads()",
       "source_file": "src/App.tsx",
-      "source_location": "L99"
+      "source_location": "L108"
     },
     {
       "id": "src_app_useismobile",
@@ -161,7 +199,127 @@
       "file_type": "code",
       "norm_label": "useismobile()",
       "source_file": "src/App.tsx",
-      "source_location": "L67"
+      "source_location": "L76"
+    },
+    {
+      "id": "src_scheduleconfig_loadlocalscheduleconfig",
+      "label": "loadLocalScheduleConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "App.tsx",
+      "file_type": "code",
+      "norm_label": "loadlocalscheduleconfig()",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L128"
+    },
+    {
+      "id": "src_scheduleconfig_normalizescheduleconfig",
+      "label": "normalizeScheduleConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "App.tsx",
+      "file_type": "code",
+      "norm_label": "normalizescheduleconfig()",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L50"
+    },
+    {
+      "id": "src_scheduleconfig_savelocalscheduleconfig",
+      "label": "saveLocalScheduleConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "App.tsx",
+      "file_type": "code",
+      "norm_label": "savelocalscheduleconfig()",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L138"
+    },
+    {
+      "id": "src_scheduleconfig_formatdayssummary",
+      "label": "formatDaysSummary()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "formatdayssummary()",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L118"
+    },
+    {
+      "id": "src_scheduleconfig_formatminutestotime",
+      "label": "formatMinutesToTime()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "formatminutestotime()",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L43"
+    },
+    {
+      "id": "src_scheduleconfig_generatepreviewslots",
+      "label": "generatePreviewSlots()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "generatepreviewslots()",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L100"
+    },
+    {
+      "id": "src_scheduleconfig_parsetimetominutes",
+      "label": "parseTimeToMinutes()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "parsetimetominutes()",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L37"
+    },
+    {
+      "id": "src_scheduleconfig_validatescheduleconfig",
+      "label": "validateScheduleConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "validatescheduleconfig()",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L77"
+    },
+    {
+      "id": "src_schedulesettings_haptic",
+      "label": "haptic()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "haptic()",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L23"
+    },
+    {
+      "id": "src_schedulesettings_schedulesettings",
+      "label": "ScheduleSettings()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "schedulesettings()",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L33"
     },
     {
       "id": "src_calendarboard_calendarboard",
@@ -173,7 +331,7 @@
       "file_type": "code",
       "norm_label": "calendarboard()",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L57"
+      "source_location": "L55"
     },
     {
       "id": "src_calendarboard_haptic",
@@ -185,7 +343,7 @@
       "file_type": "code",
       "norm_label": "haptic()",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L33"
+      "source_location": "L31"
     },
     {
       "id": "src_calendarboard_issameday",
@@ -197,7 +355,7 @@
       "file_type": "code",
       "norm_label": "issameday()",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L47"
+      "source_location": "L45"
     },
     {
       "id": "src_calendarboard_startofday",
@@ -209,7 +367,7 @@
       "file_type": "code",
       "norm_label": "startofday()",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L43"
+      "source_location": "L41"
     },
     {
       "id": "src_calendarboard_startofweek",
@@ -221,7 +379,7 @@
       "file_type": "code",
       "norm_label": "startofweek()",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L51"
+      "source_location": "L49"
     },
     {
       "id": "src_app",
@@ -243,7 +401,7 @@
       "file_type": "code",
       "norm_label": "issb",
       "source_file": "src/App.tsx",
-      "source_location": "L46"
+      "source_location": "L55"
     },
     {
       "id": "src_app_status_style",
@@ -254,7 +412,7 @@
       "file_type": "code",
       "norm_label": "status_style",
       "source_file": "src/App.tsx",
-      "source_location": "L49"
+      "source_location": "L58"
     },
     {
       "id": "src_main",
@@ -499,6 +657,50 @@
       "source_location": "L3"
     },
     {
+      "id": "package_scripts",
+      "label": "scripts",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "package.json",
+      "file_type": "code",
+      "norm_label": "scripts",
+      "source_file": "package.json",
+      "source_location": "L6"
+    },
+    {
+      "id": "package_scripts_build",
+      "label": "build",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "package.json",
+      "file_type": "code",
+      "norm_label": "build",
+      "source_file": "package.json",
+      "source_location": "L8"
+    },
+    {
+      "id": "package_scripts_dev",
+      "label": "dev",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "package.json",
+      "file_type": "code",
+      "norm_label": "dev",
+      "source_file": "package.json",
+      "source_location": "L7"
+    },
+    {
+      "id": "package_scripts_preview",
+      "label": "preview",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "package.json",
+      "file_type": "code",
+      "norm_label": "preview",
+      "source_file": "package.json",
+      "source_location": "L9"
+    },
+    {
       "id": "package_type",
       "label": "type",
       "_origin": "ast",
@@ -530,6 +732,17 @@
       "norm_label": "vite.config.ts",
       "source_file": "vite.config.ts",
       "source_location": "L1"
+    },
+    {
+      "id": "ref_lucide_react",
+      "label": "lucide-react",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "package.json",
+      "file_type": "concept",
+      "norm_label": "lucide-react",
+      "source_file": "package.json",
+      "source_location": "L13"
     },
     {
       "id": "ref_react_dom",
@@ -807,48 +1020,59 @@
       "source_location": "L12"
     },
     {
-      "id": "package_scripts",
-      "label": "scripts",
+      "id": "src_scheduleconfig",
+      "label": "scheduleConfig.ts",
       "_origin": "ast",
       "community": 6,
-      "community_name": "scripts",
+      "community_name": "scheduleConfig.ts",
       "file_type": "code",
-      "norm_label": "scripts",
-      "source_file": "package.json",
-      "source_location": "L6"
+      "norm_label": "scheduleconfig.ts",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L1"
     },
     {
-      "id": "package_scripts_build",
-      "label": "build",
+      "id": "src_scheduleconfig_default_schedule_config",
+      "label": "DEFAULT_SCHEDULE_CONFIG",
       "_origin": "ast",
       "community": 6,
-      "community_name": "scripts",
+      "community_name": "scheduleConfig.ts",
       "file_type": "code",
-      "norm_label": "build",
-      "source_file": "package.json",
-      "source_location": "L8"
+      "norm_label": "default_schedule_config",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L25"
     },
     {
-      "id": "package_scripts_dev",
-      "label": "dev",
+      "id": "src_scheduleconfig_slot_intervals",
+      "label": "SLOT_INTERVALS",
       "_origin": "ast",
       "community": 6,
-      "community_name": "scripts",
+      "community_name": "scheduleConfig.ts",
       "file_type": "code",
-      "norm_label": "dev",
-      "source_file": "package.json",
-      "source_location": "L7"
+      "norm_label": "slot_intervals",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L13"
     },
     {
-      "id": "package_scripts_preview",
-      "label": "preview",
+      "id": "src_scheduleconfig_weekdays_meta",
+      "label": "WEEKDAYS_META",
       "_origin": "ast",
       "community": 6,
-      "community_name": "scripts",
+      "community_name": "scheduleConfig.ts",
       "file_type": "code",
-      "norm_label": "preview",
-      "source_file": "package.json",
-      "source_location": "L9"
+      "norm_label": "weekdays_meta",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_schedulesettings",
+      "label": "ScheduleSettings.tsx",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "scheduleConfig.ts",
+      "file_type": "code",
+      "norm_label": "schedulesettings.tsx",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L1"
     },
     {
       "id": "src_calendarboard",
@@ -862,17 +1086,6 @@
       "source_location": "L1"
     },
     {
-      "id": "src_calendarboard_hours",
-      "label": "HOURS",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "CalendarBoard.tsx",
-      "file_type": "code",
-      "norm_label": "hours",
-      "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L21"
-    },
-    {
       "id": "src_calendarboard_months",
       "label": "MONTHS",
       "_origin": "ast",
@@ -881,7 +1094,7 @@
       "file_type": "code",
       "norm_label": "months",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L24"
+      "source_location": "L22"
     },
     {
       "id": "src_calendarboard_status_colors",
@@ -892,7 +1105,7 @@
       "file_type": "code",
       "norm_label": "status_colors",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L26"
+      "source_location": "L24"
     },
     {
       "id": "src_calendarboard_weekdays",
@@ -903,7 +1116,7 @@
       "file_type": "code",
       "norm_label": "weekdays",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L22"
+      "source_location": "L20"
     },
     {
       "id": "src_calendarboard_weekdays_short",
@@ -914,18 +1127,7 @@
       "file_type": "code",
       "norm_label": "weekdays_short",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L23"
-    },
-    {
-      "id": "ref_lucide_react",
-      "label": "lucide-react",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "CalendarBoard.tsx",
-      "file_type": "concept",
-      "norm_label": "lucide-react",
-      "source_file": "package.json",
-      "source_location": "L13"
+      "source_location": "L21"
     },
     {
       "id": "src_vite_env_d",
@@ -949,7 +1151,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L105",
+      "source_location": "L114",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app",
+      "target": "src_scheduleconfig_loadlocalscheduleconfig",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/App.tsx",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
@@ -961,7 +1175,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L142",
+      "source_location": "L156",
       "weight": 1.0
     },
     {
@@ -973,7 +1187,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L143",
+      "source_location": "L157",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app",
+      "target": "src_scheduleconfig_normalizescheduleconfig",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/App.tsx",
+      "source_location": "L171",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app",
+      "target": "src_scheduleconfig_savelocalscheduleconfig",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/App.tsx",
+      "source_location": "L173",
       "weight": 1.0
     },
     {
@@ -985,7 +1223,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L222",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -997,7 +1235,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L236",
+      "source_location": "L284",
       "weight": 1.0
     },
     {
@@ -1009,7 +1247,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L194",
+      "source_location": "L215",
       "weight": 1.0
     },
     {
@@ -1021,7 +1259,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L163",
+      "source_location": "L184",
       "weight": 1.0
     },
     {
@@ -1033,7 +1271,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L184",
+      "source_location": "L205",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app_handlesavescheduleconfig",
+      "target": "src_scheduleconfig_normalizescheduleconfig",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/App.tsx",
+      "source_location": "L222",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app_handlesavescheduleconfig",
+      "target": "src_scheduleconfig_savelocalscheduleconfig",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/App.tsx",
+      "source_location": "L234",
       "weight": 1.0
     },
     {
@@ -1045,7 +1307,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L199",
+      "source_location": "L247",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard_calendarboard",
+      "target": "src_calendarboard_startofday",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
@@ -1057,7 +1331,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L113",
+      "source_location": "L141",
       "weight": 1.0
     },
     {
@@ -1069,7 +1343,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L126",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -1081,19 +1355,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L148",
+      "source_location": "L176",
       "weight": 1.0
     },
     {
       "source": "src_calendarboard_calendarboard",
-      "target": "src_calendarboard_startofday",
+      "target": "src_scheduleconfig_formatdayssummary",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L86",
+      "source_location": "L365",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard_calendarboard",
+      "target": "src_scheduleconfig_parsetimetominutes",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L83",
       "weight": 1.0
     },
     {
@@ -1105,7 +1391,115 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig_generatepreviewslots",
+      "target": "src_scheduleconfig_validatescheduleconfig",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L101",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig_generatepreviewslots",
+      "target": "src_scheduleconfig_parsetimetominutes",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L103",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig_generatepreviewslots",
+      "target": "src_scheduleconfig_formatminutestotime",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L113",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig_loadlocalscheduleconfig",
+      "target": "src_scheduleconfig_normalizescheduleconfig",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L132",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig_validatescheduleconfig",
+      "target": "src_scheduleconfig_parsetimetominutes",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L80",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings_schedulesettings",
+      "target": "src_scheduleconfig_formatdayssummary",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L261",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings_schedulesettings",
+      "target": "src_scheduleconfig_validatescheduleconfig",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/ScheduleSettings.tsx",
       "source_location": "L52",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings_schedulesettings",
+      "target": "src_scheduleconfig_generatepreviewslots",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L53",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings_schedulesettings",
+      "target": "src_schedulesettings_haptic",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L57",
       "weight": 1.0
     },
     {
@@ -1117,7 +1511,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L193",
+      "source_location": "L214",
       "weight": 1.0
     },
     {
@@ -1129,7 +1523,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L198",
+      "source_location": "L246",
       "weight": 1.0
     },
     {
@@ -1249,7 +1643,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/App.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -1261,7 +1655,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/App.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -1273,7 +1667,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/App.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -1285,7 +1679,115 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/App.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_schedulesettings_schedulesettings",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_scheduleconfig_default_schedule_config",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_scheduleconfig_loadlocalscheduleconfig",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_scheduleconfig_normalizescheduleconfig",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_scheduleconfig_savelocalscheduleconfig",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_scheduleconfig_scheduleconfig",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_scheduleconfig_formatdayssummary",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_scheduleconfig_parsetimetominutes",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_scheduleconfig_scheduleconfig",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L3",
       "weight": 1.0
     },
     {
@@ -1298,6 +1800,102 @@
       "context": "import",
       "source_file": "src/main.tsx",
       "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_scheduleconfig_default_schedule_config",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_scheduleconfig_formatdayssummary",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_scheduleconfig_generatepreviewslots",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_scheduleconfig_scheduleconfig",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_scheduleconfig_slot_intervals",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_scheduleconfig_slotinterval",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_scheduleconfig_validatescheduleconfig",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_scheduleconfig_weekdays_meta",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -1333,7 +1931,31 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/App.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_schedulesettings",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
+      "target": "src_scheduleconfig",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/App.tsx",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -1373,6 +1995,18 @@
       "weight": 1.0
     },
     {
+      "source": "src_calendarboard",
+      "target": "src_scheduleconfig",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
       "source": "src_main",
       "target": "ref_react",
       "relation": "imports_from",
@@ -1394,6 +2028,42 @@
       "context": "import",
       "source_file": "src/main.tsx",
       "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_scheduleconfig",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -1631,13 +2301,24 @@
     },
     {
       "source": "src_app",
+      "target": "src_app_seedleads",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.tsx",
+      "source_location": "L108",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app",
       "target": "src_app_app",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L104",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -1648,7 +2329,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L23",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -1659,7 +2340,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L34",
+      "source_location": "L43",
       "weight": 1.0
     },
     {
@@ -1670,7 +2351,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L46",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -1681,7 +2362,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L49",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -1692,7 +2373,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L57",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -1703,7 +2384,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L67",
+      "source_location": "L76",
       "weight": 1.0
     },
     {
@@ -1714,18 +2395,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L81",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app",
-      "target": "src_app_seedleads",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/App.tsx",
-      "source_location": "L99",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -1736,7 +2406,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L161",
+      "source_location": "L182",
       "weight": 1.0
     },
     {
@@ -1747,7 +2417,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L183",
+      "source_location": "L204",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app",
+      "target": "src_app_app_handlesavescheduleconfig",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/App.tsx",
+      "source_location": "L219",
       "weight": 1.0
     },
     {
@@ -1758,18 +2439,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L15",
-      "weight": 1.0
-    },
-    {
-      "source": "src_calendarboard",
-      "target": "src_calendarboard_hours",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L21",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -1780,7 +2450,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L22",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -1791,7 +2461,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L23",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -1802,7 +2472,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L24",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -1813,7 +2483,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L26",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -1824,18 +2494,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L33",
-      "weight": 1.0
-    },
-    {
-      "source": "src_calendarboard",
-      "target": "src_calendarboard_calendarbooking",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L4",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -1846,7 +2505,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L43",
+      "source_location": "L41",
       "weight": 1.0
     },
     {
@@ -1857,7 +2516,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L47",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -1868,7 +2527,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L51",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "src_calendarboard",
+      "target": "src_calendarboard_calendarbooking",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/CalendarBoard.tsx",
+      "source_location": "L5",
       "weight": 1.0
     },
     {
@@ -1879,7 +2549,172 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L57",
+      "source_location": "L55",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_slotinterval",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_generatepreviewslots",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L100",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_formatdayssummary",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L118",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_loadlocalscheduleconfig",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L128",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_slot_intervals",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_savelocalscheduleconfig",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L138",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_weekdays_meta",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_default_schedule_config",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_scheduleconfig",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_parsetimetominutes",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_formatminutestotime",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_normalizescheduleconfig",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "src_scheduleconfig",
+      "target": "src_scheduleconfig_validatescheduleconfig",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/scheduleConfig.ts",
+      "source_location": "L77",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_schedulesettings_haptic",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "src_schedulesettings",
+      "target": "src_schedulesettings_schedulesettings",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/ScheduleSettings.tsx",
+      "source_location": "L33",
       "weight": 1.0
     },
     {
@@ -2126,5 +2961,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "6f5a116aa3bc5941a0dd8f471336041cc0f8eeeb"
+  "built_at_commit": "6dc7c6f7b0fa62fd60fbdbf1172bc95b7429c8a1"
 }

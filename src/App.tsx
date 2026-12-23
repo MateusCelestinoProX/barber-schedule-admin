@@ -14,11 +14,20 @@ import {
   MessageCircle,
   RefreshCw,
   Search,
+  SlidersHorizontal,
   Users,
   X,
   XCircle,
 } from 'lucide-react';
 import { CalendarBoard, isSameDay, type CalendarBooking, type CalViewMode } from './CalendarBoard';
+import { ScheduleSettings } from './ScheduleSettings';
+import {
+  DEFAULT_SCHEDULE_CONFIG,
+  loadLocalScheduleConfig,
+  normalizeScheduleConfig,
+  saveLocalScheduleConfig,
+  type ScheduleConfig,
+} from './scheduleConfig';
 
 interface LeadRow {
   id: string;
@@ -31,7 +40,7 @@ interface LeadRow {
   notes: string;
 }
 
-type MainView = CalViewMode | 'list' | 'leads';
+type MainView = CalViewMode | 'list' | 'leads' | 'config';
 
 const TENANT_SLUG = "barber-schedule";
 const BRAND = "Barber Studio";
@@ -122,6 +131,11 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [bookings, setBookings] = useState<CalendarBooking[]>([]);
   const [leads, setLeads] = useState<LeadRow[]>([]);
+  const [scheduleConfig, setScheduleConfig] = useState<ScheduleConfig>(() =>
+    loadLocalScheduleConfig(TENANT_SLUG, DEFAULT_SCHEDULE_CONFIG)
+  );
+  const [savingConfig, setSavingConfig] = useState(false);
+  const [configFeedback, setConfigFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [selected, setSelected] = useState<CalendarBooking | null>(null);
   const sheetDragStart = useRef<number | null>(null);
 
@@ -141,16 +155,23 @@ export default function App() {
     if (!sb || !isSB) {
       setBookings(seedBookings());
       setLeads(seedLeads());
+      setScheduleConfig(loadLocalScheduleConfig(TENANT_SLUG, DEFAULT_SCHEDULE_CONFIG));
       return;
     }
     setLoading(true);
     try {
-      const [bRes, lRes] = await Promise.all([
+      const [bRes, lRes, tRes] = await Promise.all([
         sb.from('minisite_bookings').select('*').eq('tenant_slug', TENANT_SLUG).order('start_at', { ascending: false }).limit(300),
         sb.from('minisite_leads').select('*').eq('tenant_slug', TENANT_SLUG).order('created_at', { ascending: false }).limit(300),
+        sb.from('minisite_tenants').select('working_hours_json').eq('slug', TENANT_SLUG).maybeSingle(),
       ]);
       if (!bRes.error && bRes.data) setBookings(bRes.data as CalendarBooking[]);
       if (!lRes.error && lRes.data) setLeads(lRes.data as LeadRow[]);
+      if (!tRes.error && tRes.data?.working_hours_json) {
+        const normalized = normalizeScheduleConfig(tRes.data.working_hours_json, DEFAULT_SCHEDULE_CONFIG);
+        setScheduleConfig(normalized);
+        saveLocalScheduleConfig(TENANT_SLUG, normalized);
+      }
     } finally {
       setLoading(false);
     }
@@ -193,6 +214,33 @@ export default function App() {
   function changeView(next: MainView) {
     haptic();
     setView(next);
+  }
+
+  async function handleSaveScheduleConfig(next: ScheduleConfig) {
+    setSavingConfig(true);
+    setConfigFeedback(null);
+    const normalized = normalizeScheduleConfig(next, DEFAULT_SCHEDULE_CONFIG);
+    try {
+      if (sb && isSB) {
+        const { error } = await sb
+          .from('minisite_tenants')
+          .update({ working_hours_json: normalized })
+          .eq('slug', TENANT_SLUG);
+        if (error) {
+          setConfigFeedback({ type: 'err', text: 'Erro ao salvar no Supabase. Verifique permissões de admin.' });
+          return;
+        }
+        setScheduleConfig(normalized);
+        saveLocalScheduleConfig(TENANT_SLUG, normalized);
+        setConfigFeedback({ type: 'ok', text: 'Configuração salva e publicada na agenda dos clientes.' });
+      } else {
+        setScheduleConfig(normalized);
+        saveLocalScheduleConfig(TENANT_SLUG, normalized);
+        setConfigFeedback({ type: 'ok', text: 'Salvo neste navegador (modo demo). Conecte o Supabase para publicar ao vivo.' });
+      }
+    } finally {
+      setSavingConfig(false);
+    }
   }
 
   async function setRowStatus(table: 'minisite_bookings' | 'minisite_leads', id: string, status: string) {
@@ -294,6 +342,9 @@ export default function App() {
                   <List size={13} /> Lista
                 </button>
                 <button type="button" role="tab" aria-selected={view === 'leads'} className={`seg-btn ${view === 'leads' ? 'is-active' : ''}`} onClick={() => changeView('leads')}>Leads ({leads.length})</button>
+                <button type="button" role="tab" aria-selected={view === 'config'} className={`seg-btn ${view === 'config' ? 'is-active' : ''}`} onClick={() => { setConfigFeedback(null); changeView('config'); }}>
+                  <SlidersHorizontal size={13} /> Horários
+                </button>
               </div>
 
               <div className="header-actions">
@@ -313,6 +364,13 @@ export default function App() {
               <div className="mobile-quick-links">
                 <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost quick-pill"><ExternalLink size={13} /> Ver Site</a>
                 <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost quick-pill"><Calendar size={13} /> Link Agenda</a>
+                <button
+                  type="button"
+                  className={`btn-ghost quick-pill ${view === 'config' ? 'is-active-pill' : ''}`}
+                  onClick={() => { setConfigFeedback(null); changeView('config'); }}
+                >
+                  <SlidersHorizontal size={13} /> Horários
+                </button>
               </div>
             )}
 
@@ -343,6 +401,7 @@ export default function App() {
                   mode={view}
                   cursor={cursor}
                   bookings={bookings}
+                  scheduleConfig={scheduleConfig}
                   isMobile={isMobile}
                   onChangeCursor={setCursor}
                   onJumpToDay={(d) => {
@@ -350,6 +409,15 @@ export default function App() {
                     setView('day');
                   }}
                   onSelectBooking={setSelected}
+                  onOpenSettings={() => { setConfigFeedback(null); changeView('config'); }}
+                />
+              ) : view === 'config' ? (
+                <ScheduleSettings
+                  value={scheduleConfig}
+                  saving={savingConfig}
+                  isCloudConnected={isSB}
+                  saveFeedback={configFeedback}
+                  onSave={handleSaveScheduleConfig}
                 />
               ) : (
                 <div className="list-shell">

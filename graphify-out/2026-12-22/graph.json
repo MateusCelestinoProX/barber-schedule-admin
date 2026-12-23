@@ -1057,7 +1057,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L105",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -1069,7 +1069,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L118",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -1081,7 +1081,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L140",
+      "source_location": "L148",
       "weight": 1.0
     },
     {
@@ -1093,7 +1093,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/CalendarBoard.tsx",
-      "source_location": "L78",
+      "source_location": "L86",
       "weight": 1.0
     },
     {
@@ -2126,5 +2126,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a89e518b0da54fba6504318bcb75e92cd78b54b3"
+  "built_at_commit": "6f5a116aa3bc5941a0dd8f471336041cc0f8eeeb"
 }

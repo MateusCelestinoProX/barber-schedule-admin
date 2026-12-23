@@ -5,7 +5,7 @@
   "3": "vercel.json",
   "4": "devDependencies",
   "5": "dependencies",
-  "6": "scripts",
+  "6": "scheduleConfig.ts",
   "7": "CalendarBoard.tsx",
   "8": "vite-env.d.ts"
 }

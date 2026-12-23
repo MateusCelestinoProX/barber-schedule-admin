@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Clock, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Clock, Coffee, MessageCircle } from 'lucide-react';
+import { formatDaysSummary, parseTimeToMinutes, type ScheduleConfig } from './scheduleConfig';
 
 export interface CalendarBooking {
   id: string;
@@ -14,11 +15,8 @@ export interface CalendarBooking {
 
 export type CalViewMode = 'day' | 'week' | 'month';
 
-const START_HOUR = 8;
-const END_HOUR = 21;
 const HOUR_PX_DESKTOP = 68;
 const HOUR_PX_MOBILE = 66;
-const HOURS = Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => START_HOUR + i);
 const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const WEEKDAYS_SHORT = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 const MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -58,18 +56,22 @@ export function CalendarBoard({
   mode,
   cursor,
   bookings,
+  scheduleConfig,
   isMobile,
   onChangeCursor,
   onJumpToDay,
   onSelectBooking,
+  onOpenSettings,
 }: {
   mode: CalViewMode;
   cursor: Date;
   bookings: CalendarBooking[];
+  scheduleConfig: ScheduleConfig;
   isMobile: boolean;
   onChangeCursor: (d: Date) => void;
   onJumpToDay: (d: Date) => void;
   onSelectBooking: (b: CalendarBooking) => void;
+  onOpenSettings: () => void;
 }) {
   const [vh, setVh] = useState(() => (typeof window !== 'undefined' ? window.innerHeight : 900));
   useEffect(() => {
@@ -77,9 +79,35 @@ export function CalendarBoard({
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  const cfgStartMin = parseTimeToMinutes(scheduleConfig.start, 9 * 60);
+  const cfgEndMin = parseTimeToMinutes(scheduleConfig.end, 20 * 60);
+  const lunchStartMin = parseTimeToMinutes(scheduleConfig.lunch_start, 12 * 60);
+  const lunchEndMin = parseTimeToMinutes(scheduleConfig.lunch_end, 13 * 60 + 30);
+
+  const { startHour, endHour, hours } = useMemo(() => {
+    let minH = Math.floor(cfgStartMin / 60);
+    let maxH = Math.max(minH + 2, Math.ceil(cfgEndMin / 60));
+    bookings.forEach((b) => {
+      const s = new Date(b.start_at);
+      const e = new Date(b.end_at);
+      minH = Math.min(minH, s.getHours());
+      maxH = Math.max(maxH, e.getHours() + (e.getMinutes() > 0 ? 1 : 0));
+    });
+    minH = Math.max(0, minH);
+    maxH = Math.min(23, maxH);
+    const span = Math.max(1, maxH - minH);
+    return {
+      startHour: minH,
+      endHour: maxH,
+      hours: Array.from({ length: span + 1 }, (_, i) => minH + i),
+    };
+  }, [cfgStartMin, cfgEndMin, bookings]);
+
+  const baseHourPx = scheduleConfig.slot_min === 15 ? 88 : scheduleConfig.slot_min === 30 ? 72 : 68;
   const hourPx = isMobile
-    ? HOUR_PX_MOBILE
-    : Math.min(110, Math.max(HOUR_PX_DESKTOP, Math.floor((vh - 260) / HOURS.length)));
+    ? Math.max(HOUR_PX_MOBILE, scheduleConfig.slot_min === 15 ? 84 : HOUR_PX_MOBILE)
+    : Math.min(114, Math.max(Math.max(HOUR_PX_DESKTOP, baseHourPx), Math.floor((vh - 260) / hours.length)));
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -97,17 +125,17 @@ export function CalendarBoard({
     return () => window.clearInterval(id);
   }, []);
 
-  const showNowLine = nowMin >= START_HOUR * 60 && nowMin <= (END_HOUR + 1) * 60;
-  const nowTop = ((nowMin - START_HOUR * 60) / 60) * hourPx;
+  const showNowLine = nowMin >= startHour * 60 && nowMin <= (endHour + 1) * 60;
+  const nowTop = ((nowMin - startHour * 60) / 60) * hourPx;
 
   useEffect(() => {
     if (mode === 'month') return;
     const el = scrollRef.current;
     if (!el) return;
-    const targetHour = showNowLine ? Math.max(START_HOUR, Math.floor(nowMin / 60) - 1) : 9;
-    const targetTop = Math.max(0, (targetHour - START_HOUR) * hourPx - 12);
+    const targetHour = showNowLine ? Math.max(startHour, Math.floor(nowMin / 60) - 1) : Math.max(startHour, Math.floor(cfgStartMin / 60));
+    const targetTop = Math.max(0, (targetHour - startHour) * hourPx - 12);
     el.scrollTo({ top: targetTop, behavior: 'auto' });
-  }, [mode, hourPx]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mode, hourPx, startHour, cfgStartMin]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const weekDays = useMemo(() => {
     const sw = startOfWeek(cursor);
@@ -190,11 +218,12 @@ export function CalendarBoard({
           {days.map((d) => {
             const count = bookings.filter((b) => isSameDay(new Date(b.start_at), d)).length;
             const todayFlag = isSameDay(d, today);
+            const isOpen = scheduleConfig.days.includes(d.getDay());
             return (
               <button
                 key={d.toISOString()}
                 type="button"
-                className={`time-day-head ${todayFlag ? 'is-today' : ''}`}
+                className={`time-day-head ${todayFlag ? 'is-today' : ''} ${!isOpen ? 'is-closed' : ''}`}
                 onClick={() => {
                   if (!isSingleDay) {
                     haptic();
@@ -205,6 +234,7 @@ export function CalendarBoard({
                 <div className="wd">
                   {WEEKDAYS[d.getDay()]}
                   {count > 0 && <span className="head-count">{count}</span>}
+                  {!isOpen && <span className="closed-tag">Fechado</span>}
                 </div>
                 <div className="dn">{d.getDate()}</div>
               </button>
@@ -214,7 +244,7 @@ export function CalendarBoard({
 
         <div className="time-grid-body" style={{ gridTemplateColumns: colTemplate }}>
           <div className="time-axis">
-            {HOURS.map((h) => (
+            {hours.map((h) => (
               <div key={h} className="time-axis-hour" style={{ height: hourPx }}>
                 {String(h).padStart(2, '0')}:00
               </div>
@@ -222,21 +252,52 @@ export function CalendarBoard({
           </div>
 
           {days.map((day) => {
+            const isOpen = scheduleConfig.days.includes(day.getDay());
             const dayBookings = bookings
               .filter((b) => isSameDay(new Date(b.start_at), day))
               .sort((a, b) => a.start_at.localeCompare(b.start_at));
+            const subLinesCount = scheduleConfig.slot_min === 15 ? 3 : scheduleConfig.slot_min === 30 ? 1 : 0;
+            const showLunch = isOpen && scheduleConfig.lunch_enabled && lunchEndMin > lunchStartMin;
+            const lunchTop = Math.max(0, ((lunchStartMin - startHour * 60) / 60) * hourPx);
+            const lunchHeight = Math.max(18, ((lunchEndMin - lunchStartMin) / 60) * hourPx);
+            const offBeforeH = Math.max(0, ((cfgStartMin - startHour * 60) / 60) * hourPx);
+            const offAfterTop = Math.max(0, ((cfgEndMin - startHour * 60) / 60) * hourPx);
+            const totalGridH = hours.length * hourPx;
+            const offAfterH = Math.max(0, totalGridH - offAfterTop);
             return (
-              <div key={day.toISOString()} className="time-col">
-                {HOURS.map((h) => (
-                  <div key={h} className="time-cell-line" style={{ height: hourPx }} />
+              <div key={day.toISOString()} className={`time-col ${!isOpen ? 'is-closed' : ''}`}>
+                {hours.map((h) => (
+                  <div key={h} className="time-cell-line" style={{ height: hourPx }}>
+                    {subLinesCount > 0 &&
+                      Array.from({ length: subLinesCount }, (_, idx) => (
+                        <div
+                          key={idx}
+                          className="slot-subline"
+                          style={{ top: `${((idx + 1) / (subLinesCount + 1)) * 100}%` }}
+                        />
+                      ))}
+                  </div>
                 ))}
+                {!isOpen && (
+                  <div className="closed-day-overlay">
+                    <span>Dia indisponível</span>
+                  </div>
+                )}
+                {isOpen && offBeforeH > 2 && <div className="off-hours-overlay" style={{ top: 0, height: offBeforeH }} />}
+                {isOpen && offAfterH > 2 && <div className="off-hours-overlay" style={{ top: offAfterTop, height: offAfterH }} />}
+                {showLunch && (
+                  <div className="lunch-overlay" style={{ top: lunchTop, height: lunchHeight }}>
+                    <Coffee size={isSingleDay ? 13 : 11} />
+                    <span>{isSingleDay ? `Pausa · Almoço (${scheduleConfig.lunch_start}–${scheduleConfig.lunch_end})` : `Almoço`}</span>
+                  </div>
+                )}
                 {isSameDay(day, today) && showNowLine && <div className="now-line" style={{ top: nowTop }} />}
                 {dayBookings.map((b) => {
                   const stDt = new Date(b.start_at);
                   const enDt = new Date(b.end_at);
                   const startM = stDt.getHours() * 60 + stDt.getMinutes();
                   const endM = Math.max(startM + 30, enDt.getHours() * 60 + enDt.getMinutes());
-                  const top = Math.max(0, ((startM - START_HOUR * 60) / 60) * hourPx);
+                  const top = Math.max(0, ((startM - startHour * 60) / 60) * hourPx);
                   const height = Math.max(isMobile ? 42 : 36, ((endM - startM) / 60) * hourPx - 3);
                   const isCompact = !isSingleDay && height < 44;
                   const col = STATUS_COLORS[b.status] ?? STATUS_COLORS.pending;
@@ -300,6 +361,10 @@ export function CalendarBoard({
               {selectedDayBookings.length} {selectedDayBookings.length === 1 ? 'horário' : 'horários'}
             </span>
           )}
+          <button type="button" className="cal-config-badge desktop-only" onClick={() => { haptic(); onOpenSettings(); }} title="Editar horários disponíveis">
+            {formatDaysSummary(scheduleConfig.days)} · {scheduleConfig.start}–{scheduleConfig.end} · {scheduleConfig.slot_min}m
+            {scheduleConfig.lunch_enabled ? ` · Almoço ${scheduleConfig.lunch_start}–${scheduleConfig.lunch_end}` : ''}
+          </button>
         </div>
         <div className="cal-nav-group">
           <button type="button" className="icon-btn" aria-label="Anterior" onClick={() => shift(-1)}>
@@ -380,6 +445,7 @@ export function CalendarBoard({
               const outside = day.getMonth() !== cursor.getMonth();
               const isToday = isSameDay(day, today);
               const isSelected = isSameDay(day, cursor);
+              const isOpen = scheduleConfig.days.includes(day.getDay());
               const dayBookings = bookings
                 .filter((b) => isSameDay(new Date(b.start_at), day))
                 .sort((a, b) => a.start_at.localeCompare(b.start_at));
@@ -388,7 +454,7 @@ export function CalendarBoard({
                   key={day.toISOString()}
                   role="button"
                   tabIndex={0}
-                  className={`month-cell ${outside ? 'is-outside' : ''} ${isToday ? 'is-today' : ''} ${isMobile && isSelected ? 'is-selected' : ''}`}
+                  className={`month-cell ${outside ? 'is-outside' : ''} ${!isOpen ? 'is-closed' : ''} ${isToday ? 'is-today' : ''} ${isMobile && isSelected ? 'is-selected' : ''}`}
                   onClick={() => {
                     haptic();
                     if (isMobile) {
@@ -408,7 +474,8 @@ export function CalendarBoard({
                 >
                   <div className="month-cell-top">
                     <span className="month-cell-num">{day.getDate()}</span>
-                    {!isMobile && dayBookings.length > 0 && (
+                    {!isMobile && !isOpen && <span className="closed-tag">Fechado</span>}
+                    {!isMobile && isOpen && dayBookings.length > 0 && (
                       <span className="month-cell-count">{dayBookings.length}</span>
                     )}
                   </div>
