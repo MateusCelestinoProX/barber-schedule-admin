@@ -91,7 +91,7 @@
       "file_type": "code",
       "norm_label": "app()",
       "source_file": "src/App.tsx",
-      "source_location": "L85"
+      "source_location": "L87"
     },
     {
       "id": "src_app_app_changeview",
@@ -103,7 +103,7 @@
       "file_type": "code",
       "norm_label": "changeview()",
       "source_file": "src/App.tsx",
-      "source_location": "L236"
+      "source_location": "L238"
     },
     {
       "id": "src_app_app_deleterow",
@@ -115,7 +115,7 @@
       "file_type": "code",
       "norm_label": "deleterow()",
       "source_file": "src/App.tsx",
-      "source_location": "L308"
+      "source_location": "L310"
     },
     {
       "id": "src_app_app_handlelogin",
@@ -127,7 +127,7 @@
       "file_type": "code",
       "norm_label": "handlelogin()",
       "source_file": "src/App.tsx",
-      "source_location": "L198"
+      "source_location": "L200"
     },
     {
       "id": "src_app_app_handlelogout",
@@ -139,7 +139,7 @@
       "file_type": "code",
       "norm_label": "handlelogout()",
       "source_file": "src/App.tsx",
-      "source_location": "L231"
+      "source_location": "L233"
     },
     {
       "id": "src_app_app_handlesavescheduleconfig",
@@ -151,7 +151,7 @@
       "file_type": "code",
       "norm_label": "handlesavescheduleconfig()",
       "source_file": "src/App.tsx",
-      "source_location": "L241"
+      "source_location": "L243"
     },
     {
       "id": "src_app_app_setrowstatus",
@@ -163,7 +163,7 @@
       "file_type": "code",
       "norm_label": "setrowstatus()",
       "source_file": "src/App.tsx",
-      "source_location": "L275"
+      "source_location": "L277"
     },
     {
       "id": "src_app_haptic",
@@ -175,7 +175,7 @@
       "file_type": "code",
       "norm_label": "haptic()",
       "source_file": "src/App.tsx",
-      "source_location": "L61"
+      "source_location": "L63"
     },
     {
       "id": "src_scheduleconfig_loadlocalscheduleconfig",
@@ -439,7 +439,7 @@
       "file_type": "code",
       "norm_label": "useismobile()",
       "source_file": "src/App.tsx",
-      "source_location": "L71"
+      "source_location": "L73"
     },
     {
       "id": "src_calendarboard_calendarboard",
@@ -1411,7 +1411,7 @@
       "file_type": "code",
       "norm_label": "status_style",
       "source_file": "src/App.tsx",
-      "source_location": "L53"
+      "source_location": "L55"
     },
     {
       "id": "src_calendarboard",
@@ -1973,24 +1973,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L115",
+      "source_location": "L117",
       "weight": 1.0
     },
     {
       "source": "src_app_app",
       "target": "src_scheduleconfig_normalizescheduleconfig",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/App.tsx",
-      "source_location": "L164",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_app",
-      "target": "src_scheduleconfig_savelocalscheduleconfig",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -2002,6 +1990,18 @@
     },
     {
       "source": "src_app_app",
+      "target": "src_scheduleconfig_savelocalscheduleconfig",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/App.tsx",
+      "source_location": "L168",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_app",
       "target": "src_calendarboard_issameday",
       "relation": "calls",
       "_origin": "ast",
@@ -2009,7 +2009,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L360",
+      "source_location": "L362",
       "weight": 1.0
     },
     {
@@ -2021,7 +2021,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L374",
+      "source_location": "L376",
       "weight": 1.0
     },
     {
@@ -2033,7 +2033,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L86",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -2045,7 +2045,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L237",
+      "source_location": "L239",
       "weight": 1.0
     },
     {
@@ -2057,7 +2057,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L311",
+      "source_location": "L313",
       "weight": 1.0
     },
     {
@@ -2069,7 +2069,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L200",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -2081,7 +2081,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L232",
+      "source_location": "L234",
       "weight": 1.0
     },
     {
@@ -2093,7 +2093,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L245",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -2105,7 +2105,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L266",
+      "source_location": "L268",
       "weight": 1.0
     },
     {
@@ -2117,7 +2117,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L277",
+      "source_location": "L279",
       "weight": 1.0
     },
     {
@@ -2321,7 +2321,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L236",
+      "source_location": "L238",
       "weight": 1.0
     },
     {
@@ -2333,7 +2333,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L275",
+      "source_location": "L277",
       "weight": 1.0
     },
     {
@@ -2345,7 +2345,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/App.tsx",
-      "source_location": "L308",
+      "source_location": "L310",
       "weight": 1.0
     },
     {
@@ -4090,7 +4090,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L53",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -4101,7 +4101,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L61",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -4112,7 +4112,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L71",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -4123,7 +4123,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L85",
+      "source_location": "L87",
       "weight": 1.0
     },
     {
@@ -4134,7 +4134,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L198",
+      "source_location": "L200",
       "weight": 1.0
     },
     {
@@ -4145,7 +4145,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L231",
+      "source_location": "L233",
       "weight": 1.0
     },
     {
@@ -4156,7 +4156,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/App.tsx",
-      "source_location": "L241",
+      "source_location": "L243",
       "weight": 1.0
     },
     {
@@ -4689,5 +4689,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "5ea510ef68f359b27e4adcde5282c34976d5c90d"
+  "built_at_commit": "67aead962cf72ee6682d369d34956380eea56d27"
 }

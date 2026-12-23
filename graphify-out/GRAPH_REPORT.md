@@ -1,7 +1,7 @@
 # Graph Report - barber-schedule-admin  (2026-12-23)
 
 ## Corpus Check
-- 16 files · ~24,401 words
+- 16 files · ~24,409 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5ea510ef`
+- Built from commit: `67aead96`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

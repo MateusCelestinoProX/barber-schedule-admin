@@ -1,11 +1,11 @@
 {
-  "0": "App.tsx",
+  "0": "App",
   "1": "compilerOptions",
   "2": "package.json",
   "3": "vercel.json",
-  "4": "devDependencies",
+  "4": "store.js",
   "5": "dependencies",
-  "6": "scheduleConfig.ts",
-  "7": "CalendarBoard.tsx",
+  "6": "App.tsx",
+  "7": "admin-login.js",
   "8": "vite-env.d.ts"
 }

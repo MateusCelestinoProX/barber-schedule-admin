@@ -47,6 +47,8 @@ const BRAND = 'Barber Studio';
 const SITE_URL = 'https://barber-studio-schedule.vercel.app/';
 const BOOK_URL = 'https://clients-minisites-booking.vercel.app/book/barber-schedule';
 const AVATAR = '/logo-barber.jpg';
+const MOCK_EMAIL = 'admin@barberstudio.demo';
+const MOCK_PASS = 'admin123';
 const SESSION_EMAIL_KEY = 'barber-schedule-admin:session';
 const SESSION_TOKEN_KEY = 'barber-schedule-admin:token';
 
@@ -85,8 +87,8 @@ function useIsMobile(breakpoint = 768): boolean {
 export default function App() {
   const isMobile = useIsMobile(768);
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(MOCK_EMAIL);
+  const [password, setPassword] = useState(MOCK_PASS);
   const [showPass, setShowPass] = useState(false);
   const [sessionToken, setSessionToken] = useState<string | null>(() => {
     try { return window.sessionStorage.getItem(SESSION_TOKEN_KEY); } catch { return null; }
@@ -220,7 +222,7 @@ export default function App() {
       }
       setSessionToken(data.token);
       setSessionEmail(data.email || em);
-      setPassword('');
+      setPassword(MOCK_PASS);
     } catch {
       setAuthErr('Não foi possível conectar ao servidor de login.');
     } finally {
