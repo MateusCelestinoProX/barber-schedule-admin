@@ -296,9 +296,9 @@ export function CalendarBoard({
                   const stDt = new Date(b.start_at);
                   const enDt = new Date(b.end_at);
                   const startM = stDt.getHours() * 60 + stDt.getMinutes();
-                  const endM = Math.max(startM + 30, enDt.getHours() * 60 + enDt.getMinutes());
+                  const endM = Math.max(startM + 15, enDt.getHours() * 60 + enDt.getMinutes());
                   const top = Math.max(0, ((startM - startHour * 60) / 60) * hourPx);
-                  const height = Math.max(isMobile ? 42 : 36, ((endM - startM) / 60) * hourPx - 3);
+                  const height = Math.max(isMobile ? 34 : 28, ((endM - startM) / 60) * hourPx - 3);
                   const isCompact = !isSingleDay && height < 44;
                   const col = STATUS_COLORS[b.status] ?? STATUS_COLORS.pending;
                   const timeStr = stDt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });

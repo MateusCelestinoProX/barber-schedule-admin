@@ -1,0 +1,80 @@
+{
+  "package.json": {
+    "mtime": 1797973279.7784474,
+    "seen": 1797973313.3903959,
+    "ast_hash": "1e898bbb769cf3e681bd8e02a0bd487c",
+    "semantic_hash": ""
+  },
+  "src/App.tsx": {
+    "mtime": 1797988711.064136,
+    "seen": 1797988753.659842,
+    "ast_hash": "1c1b448f48bfba493f886f8ac4a16752",
+    "semantic_hash": ""
+  },
+  "src/main.tsx": {
+    "mtime": 1797973279.7792003,
+    "seen": 1797973313.390409,
+    "ast_hash": "2c028e13701e2d9055f00ed83affc42e",
+    "semantic_hash": ""
+  },
+  "src/vite-env.d.ts": {
+    "mtime": 1797973279.778877,
+    "seen": 1797973313.390412,
+    "ast_hash": "0352474ba2918efe13895edbc3780d94",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1797973279.7785494,
+    "seen": 1797973313.3904152,
+    "ast_hash": "bb6f869374913ae04e00d60127fb093d",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1797973279.7787187,
+    "seen": 1797973313.3904169,
+    "ast_hash": "8aa6fa8018ff800ad14aff5afcaeef17",
+    "semantic_hash": ""
+  },
+  "vite.config.ts": {
+    "mtime": 1797973279.7786295,
+    "seen": 1797973313.39042,
+    "ast_hash": "7498d1975869f5de8b2579b686b8c46c",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1797974903.2113907,
+    "seen": 1797975075.2234921,
+    "ast_hash": "8785bab8effe4b0f406805e48a138e72",
+    "semantic_hash": ""
+  },
+  "src/CalendarBoard.tsx": {
+    "mtime": 1797988662.3820167,
+    "seen": 1797988753.659843,
+    "ast_hash": "13e2c53fdbe346c6b96e82109ac0d2d1",
+    "semantic_hash": ""
+  },
+  "public/logo-barber.jpg": {
+    "mtime": 1797973864.966088,
+    "seen": 1797973971.410969,
+    "ast_hash": "5be7392a650d31e3a34e603fcc169216",
+    "semantic_hash": ""
+  },
+  "public/bg-video.mp4": {
+    "mtime": 1797973864.9610744,
+    "seen": 1797973971.4109728,
+    "ast_hash": "87ba7e541967dcdd4ed39815de178e08",
+    "semantic_hash": ""
+  },
+  "src/ScheduleSettings.tsx": {
+    "mtime": 1797988626.3063345,
+    "seen": 1797988753.659845,
+    "ast_hash": "30395ed98d9665997cc435c652a3fcf3",
+    "semantic_hash": ""
+  },
+  "src/scheduleConfig.ts": {
+    "mtime": 1797988626.2885454,
+    "seen": 1797988753.659847,
+    "ast_hash": "5c5d6cc3966f824ac97e2a87c0f7b2b1",
+    "semantic_hash": ""
+  }
+}

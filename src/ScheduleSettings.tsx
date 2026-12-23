@@ -102,7 +102,7 @@ export function ScheduleSettings({
           </div>
         </div>
         <span className={`settings-sync-pill ${isCloudConnected ? 'is-cloud' : 'is-local'}`}>
-          {isCloudConnected ? 'Sincronizado Supabase' : 'Modo demo · localStorage'}
+          {isCloudConnected ? 'Sincronizado ao vivo' : 'Modo demo · localStorage'}
         </span>
       </div>
 

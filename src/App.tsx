@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createClient } from '@supabase/supabase-js';
 import {
   Calendar,
   CalendarDays,
@@ -15,6 +14,7 @@ import {
   RefreshCw,
   Search,
   SlidersHorizontal,
+  Trash2,
   Users,
   X,
   XCircle,
@@ -42,18 +42,13 @@ interface LeadRow {
 
 type MainView = CalViewMode | 'list' | 'leads' | 'config';
 
-const TENANT_SLUG = "barber-schedule";
-const BRAND = "Barber Studio";
-const SITE_URL = "https://barber-studio-schedule.vercel.app/";
-const BOOK_URL = "https://clients-minisites-booking.vercel.app/book/barber-schedule";
-const AVATAR = "/logo-barber.jpg";
-const MOCK_EMAIL = "admin@barberstudio.demo";
-const MOCK_PASS = "admin123";
-const SESSION_KEY = "barber-schedule-admin:session";
-const SB_URL = (import.meta.env.VITE_CLIENTS_MINISITES_URL as string | undefined)?.trim() || '';
-const SB_KEY = (import.meta.env.VITE_CLIENTS_MINISITES_ANON_KEY as string | undefined)?.trim() || '';
-const isSB = Boolean(SB_URL && SB_KEY);
-const sb = isSB ? createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } }) : null;
+const TENANT_SLUG = 'barber-schedule';
+const BRAND = 'Barber Studio';
+const SITE_URL = 'https://barber-studio-schedule.vercel.app/';
+const BOOK_URL = 'https://clients-minisites-booking.vercel.app/book/barber-schedule';
+const AVATAR = '/logo-barber.jpg';
+const SESSION_EMAIL_KEY = 'barber-schedule-admin:session';
+const SESSION_TOKEN_KEY = 'barber-schedule-admin:token';
 
 const STATUS_STYLE: Record<string, { label: string; bg: string; color: string; border: string }> = {
   new: { label: 'Novo', bg: 'rgba(56,189,248,0.18)', color: '#7dd3fc', border: 'rgba(56,189,248,0.5)' },
@@ -87,37 +82,21 @@ function useIsMobile(breakpoint = 768): boolean {
   return mobile;
 }
 
-function seedBookings(): CalendarBooking[] {
-  const now = new Date();
-  return ([{"id":"b-1","guest_name":"Rafael Mendes","guest_phone":"31998120011","service_name":"Corte Degradê","dayOffset":0,"h":10,"m":0,"dur":45,"status":"confirmed","notes":"Degradê baixo na régua"},{"id":"b-2","guest_name":"Lucas Andrade","guest_phone":"31997441122","service_name":"Corte + Barba","dayOffset":0,"h":14,"m":30,"dur":60,"status":"pending","notes":"Toalha quente"},{"id":"b-3","guest_name":"Diego Lima","guest_phone":"31996108899","service_name":"Freestyle & Navalhado","dayOffset":0,"h":18,"m":0,"dur":60,"status":"pending","notes":"Risco geométrico lateral"},{"id":"b-4","guest_name":"Pedro Alves","guest_phone":"31995112233","service_name":"Corte Degradê","dayOffset":1,"h":9,"m":30,"dur":45,"status":"confirmed","notes":"High fade"},{"id":"b-5","guest_name":"Matheus Costa","guest_phone":"31994223344","service_name":"Barba & Acabamento","dayOffset":1,"h":16,"m":0,"dur":30,"status":"confirmed","notes":"Pezinho navalha"},{"id":"b-6","guest_name":"Victor Hugo","guest_phone":"31993334455","service_name":"Corte + Barba","dayOffset":2,"h":11,"m":0,"dur":60,"status":"pending","notes":"Primeira visita"},{"id":"b-7","guest_name":"Caio Ribeiro","guest_phone":"31992445566","service_name":"Freestyle & Navalhado","dayOffset":3,"h":15,"m":0,"dur":60,"status":"confirmed","notes":"Arte lateral"},{"id":"b-8","guest_name":"André Souza","guest_phone":"31991556677","service_name":"Corte Degradê","dayOffset":5,"h":10,"m":0,"dur":45,"status":"completed","notes":"Cliente fixo"},{"id":"b-9","guest_name":"Bruno Nunes","guest_phone":"31990667788","service_name":"Corte + Barba","dayOffset":-1,"h":17,"m":0,"dur":60,"status":"completed","notes":"Fade navalhado"}]).map((b) => {
-    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + b.dayOffset, b.h, b.m, 0, 0);
-    const end = new Date(start.getTime() + b.dur * 60 * 1000);
-    return {
-      id: b.id,
-      guest_name: b.guest_name,
-      guest_phone: b.guest_phone,
-      service_name: b.service_name,
-      start_at: start.toISOString(),
-      end_at: end.toISOString(),
-      status: b.status,
-      notes: b.notes,
-    };
-  });
-}
-
-function seedLeads(): LeadRow[] {
-  const dateStr = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-  return ([{"id":"l-1","name":"Thiago Martins","phone":"31994001122","service_name":"Corte + Barba","preferred_time":"15:00","status":"new","notes":"Primeira visita pelo Instagram"},{"id":"l-2","name":"Henrique Dias","phone":"31998887766","service_name":"Freestyle & Navalhado","preferred_time":"18:30","status":"new","notes":"Quer orçamento para desenho"}]).map((l) => ({ ...l, preferred_date: dateStr }));
-}
-
 export default function App() {
   const isMobile = useIsMobile(768);
 
-  const [email, setEmail] = useState(MOCK_EMAIL);
-  const [password, setPassword] = useState(MOCK_PASS);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
+  const [sessionToken, setSessionToken] = useState<string | null>(() => {
+    try { return window.sessionStorage.getItem(SESSION_TOKEN_KEY); } catch { return null; }
+  });
   const [sessionEmail, setSessionEmail] = useState<string | null>(() => {
-    try { return window.sessionStorage.getItem(SESSION_KEY); } catch { return null; }
+    try {
+      const tok = window.sessionStorage.getItem(SESSION_TOKEN_KEY);
+      if (!tok) return null;
+      return window.sessionStorage.getItem(SESSION_EMAIL_KEY);
+    } catch { return null; }
   });
   const [authErr, setAuthErr] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
@@ -129,6 +108,7 @@ export default function App() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
+  const [dataErr, setDataErr] = useState<string | null>(null);
   const [bookings, setBookings] = useState<CalendarBooking[]>([]);
   const [leads, setLeads] = useState<LeadRow[]>([]);
   const [scheduleConfig, setScheduleConfig] = useState<ScheduleConfig>(() =>
@@ -140,75 +120,117 @@ export default function App() {
   const sheetDragStart = useRef<number | null>(null);
 
   useEffect(() => {
-    document.title = sessionEmail ? `${BRAND} · Agenda Admin` : 'Admin Login';
-  }, [sessionEmail]);
+    document.title = sessionEmail && sessionToken ? `${BRAND} · Agenda Admin` : 'Admin Login';
+  }, [sessionEmail, sessionToken]);
 
-  useEffect(() => {
-    if (!sb) return;
-    void sb.auth.getSession().then(({ data }) => { if (data.session?.user?.email) setSessionEmail(data.session.user.email); });
-    const { data: sub } = sb.auth.onAuthStateChange((_ev, sess) => { if (sess?.user?.email) setSessionEmail(sess.user.email); });
-    return () => sub.subscription.unsubscribe();
+  const clearSession = useCallback((errMessage?: string) => {
+    try {
+      window.sessionStorage.removeItem(SESSION_EMAIL_KEY);
+      window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    setSessionToken(null);
+    setSessionEmail(null);
+    setBookings([]);
+    setLeads([]);
+    setSelected(null);
+    setDataErr(null);
+    if (errMessage) setAuthErr(errMessage);
   }, []);
 
-  const loadData = useCallback(async () => {
-    if (!sessionEmail) return;
-    if (!sb || !isSB) {
-      setBookings(seedBookings());
-      setLeads(seedLeads());
-      setScheduleConfig(loadLocalScheduleConfig(TENANT_SLUG, DEFAULT_SCHEDULE_CONFIG));
-      return;
-    }
-    setLoading(true);
+  const loadData = useCallback(async (opts?: { silent?: boolean }) => {
+    if (!sessionToken) return;
+    if (!opts?.silent) setLoading(true);
     try {
-      const [bRes, lRes, tRes] = await Promise.all([
-        sb.from('minisite_bookings').select('*').eq('tenant_slug', TENANT_SLUG).order('start_at', { ascending: false }).limit(300),
-        sb.from('minisite_leads').select('*').eq('tenant_slug', TENANT_SLUG).order('created_at', { ascending: false }).limit(300),
-        sb.from('minisite_tenants').select('working_hours_json').eq('slug', TENANT_SLUG).maybeSingle(),
-      ]);
-      if (!bRes.error && bRes.data) setBookings(bRes.data as CalendarBooking[]);
-      if (!lRes.error && lRes.data) setLeads(lRes.data as LeadRow[]);
-      if (!tRes.error && tRes.data?.working_hours_json) {
-        const normalized = normalizeScheduleConfig(tRes.data.working_hours_json, DEFAULT_SCHEDULE_CONFIG);
+      const res = await fetch('/api/admin-data', {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${sessionToken}` },
+        cache: 'no-store',
+      });
+      if (res.status === 401) {
+        clearSession('Sessão expirada. Faça login novamente.');
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok) {
+        setDataErr(data?.error || 'Não foi possível carregar os agendamentos.');
+        return;
+      }
+      setDataErr(null);
+      setBookings(Array.isArray(data.bookings) ? (data.bookings as CalendarBooking[]) : []);
+      setLeads(Array.isArray(data.leads) ? (data.leads as LeadRow[]) : []);
+      if (data.config) {
+        const normalized = normalizeScheduleConfig(data.config, DEFAULT_SCHEDULE_CONFIG);
         setScheduleConfig(normalized);
         saveLocalScheduleConfig(TENANT_SLUG, normalized);
       }
+    } catch {
+      if (!opts?.silent) {
+        setDataErr('Sem conexão com o servidor. Tente atualizar novamente.');
+      }
     } finally {
-      setLoading(false);
+      if (!opts?.silent) setLoading(false);
     }
-  }, [sessionEmail]);
+  }, [sessionToken, clearSession]);
 
-  useEffect(() => { void loadData(); }, [loadData]);
+  // Carga inicial + auto-sync a cada 15s + ao retomar foco da aba
+  useEffect(() => {
+    if (!sessionToken) return;
+    void loadData();
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void loadData({ silent: true });
+      }
+    }, 15_000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        void loadData({ silent: true });
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [sessionToken, loadData]);
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     haptic();
     setAuthBusy(true);
     setAuthErr(null);
-    const em = email.trim();
-    if (sb && isSB) {
-      const { error } = await sb.auth.signInWithPassword({ email: em, password });
-      if (error) setAuthErr('Credenciais inválidas.');
-      else setSessionEmail(em);
+    const em = email.trim().toLowerCase();
+    try {
+      const res = await fetch('/api/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: em, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok || !data?.token) {
+        setAuthErr(data?.error || 'E-mail ou senha incorretos.');
+        return;
+      }
+      try {
+        window.sessionStorage.setItem(SESSION_TOKEN_KEY, data.token);
+        window.sessionStorage.setItem(SESSION_EMAIL_KEY, data.email || em);
+      } catch {
+        // ignore storage errors
+      }
+      setSessionToken(data.token);
+      setSessionEmail(data.email || em);
+      setPassword('');
+    } catch {
+      setAuthErr('Não foi possível conectar ao servidor de login.');
+    } finally {
       setAuthBusy(false);
-      return;
     }
-    if (em === MOCK_EMAIL && password === MOCK_PASS) {
-      try { window.sessionStorage.setItem(SESSION_KEY, em); } catch {}
-      setSessionEmail(em);
-    } else {
-      setAuthErr('E-mail ou senha incorretos.');
-    }
-    setAuthBusy(false);
   }
 
   function handleLogout() {
     haptic();
-    if (sb && isSB) void sb.auth.signOut();
-    try { window.sessionStorage.removeItem(SESSION_KEY); } catch {}
-    setSessionEmail(null);
-    setBookings([]);
-    setLeads([]);
-    setSelected(null);
+    clearSession();
   }
 
   function changeView(next: MainView) {
@@ -217,57 +239,125 @@ export default function App() {
   }
 
   async function handleSaveScheduleConfig(next: ScheduleConfig) {
+    if (!sessionToken) return;
     setSavingConfig(true);
     setConfigFeedback(null);
     const normalized = normalizeScheduleConfig(next, DEFAULT_SCHEDULE_CONFIG);
     try {
-      if (sb && isSB) {
-        const { error } = await sb
-          .from('minisite_tenants')
-          .update({ working_hours_json: normalized })
-          .eq('slug', TENANT_SLUG);
-        if (error) {
-          setConfigFeedback({ type: 'err', text: 'Erro ao salvar no Supabase. Verifique permissões de admin.' });
-          return;
-        }
-        setScheduleConfig(normalized);
-        saveLocalScheduleConfig(TENANT_SLUG, normalized);
-        setConfigFeedback({ type: 'ok', text: 'Configuração salva e publicada na agenda dos clientes.' });
-      } else {
-        setScheduleConfig(normalized);
-        saveLocalScheduleConfig(TENANT_SLUG, normalized);
-        setConfigFeedback({ type: 'ok', text: 'Salvo neste navegador (modo demo). Conecte o Supabase para publicar ao vivo.' });
+      const res = await fetch('/api/admin-data', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${sessionToken}`,
+        },
+        body: JSON.stringify({ config: normalized }),
+      });
+      if (res.status === 401) {
+        clearSession('Sessão expirada. Faça login novamente.');
+        return;
       }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok) {
+        setConfigFeedback({ type: 'err', text: data?.error || 'Erro ao salvar configuração.' });
+        return;
+      }
+      const saved = normalizeScheduleConfig(data.config || normalized, DEFAULT_SCHEDULE_CONFIG);
+      setScheduleConfig(saved);
+      saveLocalScheduleConfig(TENANT_SLUG, saved);
+      setConfigFeedback({ type: 'ok', text: 'Configuração salva e publicada na agenda dos clientes.' });
+    } catch {
+      setConfigFeedback({ type: 'err', text: 'Falha de conexão ao salvar configuração.' });
     } finally {
       setSavingConfig(false);
     }
   }
 
-  async function setRowStatus(table: 'minisite_bookings' | 'minisite_leads', id: string, status: string) {
+  async function setRowStatus(kind: 'booking' | 'lead', id: string, status: string) {
+    if (!sessionToken) return;
     haptic();
-    if (!sb || !isSB) {
-      if (table === 'minisite_bookings') {
+    try {
+      const res = await fetch('/api/admin-data', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${sessionToken}`,
+        },
+        body: JSON.stringify({ kind, id, status }),
+      });
+      if (res.status === 401) {
+        clearSession('Sessão expirada. Faça login novamente.');
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok) {
+        setDataErr(data?.error || 'Erro ao atualizar status.');
+        return;
+      }
+      setDataErr(null);
+      if (kind === 'booking') {
         setBookings((p) => p.map((r) => (r.id === id ? { ...r, status } : r)));
         setSelected((cur) => (cur && cur.id === id ? { ...cur, status } : cur));
       } else {
         setLeads((p) => p.map((r) => (r.id === id ? { ...r, status } : r)));
       }
-      return;
+    } catch {
+      setDataErr('Falha de rede ao atualizar status.');
     }
-    const { error } = await sb.from(table).update({ status }).eq('id', id).eq('tenant_slug', TENANT_SLUG);
-    if (!error) {
-      setSelected((cur) => (cur && cur.id === id ? { ...cur, status } : cur));
-      void loadData();
+  }
+
+  async function deleteRow(kind: 'booking' | 'lead', id: string) {
+    if (!sessionToken) return;
+    if (!window.confirm('Remover este registro permanentemente?')) return;
+    haptic();
+    try {
+      const res = await fetch(`/api/admin-data?kind=${encodeURIComponent(kind)}&id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${sessionToken}` },
+      });
+      if (res.status === 401) {
+        clearSession('Sessão expirada. Faça login novamente.');
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok) {
+        setDataErr(data?.error || 'Erro ao excluir registro.');
+        return;
+      }
+      setDataErr(null);
+      if (kind === 'booking') {
+        setBookings((p) => p.filter((r) => r.id !== id));
+        setSelected((cur) => (cur && cur.id === id ? null : cur));
+      } else {
+        setLeads((p) => p.filter((r) => r.id !== id));
+      }
+    } catch {
+      setDataErr('Falha de rede ao excluir registro.');
     }
   }
 
   const q = query.trim().toLowerCase();
-  const fBookings = useMemo(() => bookings.filter((b) => (statusFilter === 'all' || b.status === statusFilter) && (!q || `${b.guest_name} ${b.guest_phone} ${b.service_name}`.toLowerCase().includes(q))), [bookings, statusFilter, q]);
-  const fLeads = useMemo(() => leads.filter((l) => (statusFilter === 'all' || l.status === statusFilter) && (!q || `${l.name} ${l.phone} ${l.service_name} ${l.notes}`.toLowerCase().includes(q))), [leads, statusFilter, q]);
+  const fBookings = useMemo(
+    () =>
+      bookings.filter(
+        (b) =>
+          (statusFilter === 'all' || b.status === statusFilter) &&
+          (!q || `${b.guest_name} ${b.guest_phone} ${b.service_name} ${b.notes || ''}`.toLowerCase().includes(q))
+      ),
+    [bookings, statusFilter, q]
+  );
+  const fLeads = useMemo(
+    () =>
+      leads.filter(
+        (l) =>
+          (statusFilter === 'all' || l.status === statusFilter) &&
+          (!q || `${l.name} ${l.phone} ${l.service_name} ${l.notes || ''}`.toLowerCase().includes(q))
+      ),
+    [leads, statusFilter, q]
+  );
 
   const todayCount = useMemo(() => {
     const now = new Date();
-    return bookings.filter((b) => isSameDay(new Date(b.start_at), now)).length;
+    return bookings.filter((b) => b.status !== 'cancelled' && isSameDay(new Date(b.start_at), now)).length;
   }, [bookings]);
   const pendingCount = useMemo(() => bookings.filter((b) => b.status === 'pending').length, [bookings]);
   const confirmedCount = useMemo(() => bookings.filter((b) => b.status === 'confirmed').length, [bookings]);
@@ -287,6 +377,8 @@ export default function App() {
     sheetDragStart.current = null;
   };
 
+  const isAuthenticated = Boolean(sessionEmail && sessionToken);
+
   return (
     <div>
       {/* Hero Video Background with Blur + Scrim (visible on Login AND Admin) */}
@@ -294,8 +386,8 @@ export default function App() {
       <div className="hero-video-scrim" />
       <div className="hero-video-grid" />
 
-      <div className={`app-container ${sessionEmail ? 'has-session' : ''}`}>
-        {!sessionEmail ? (
+      <div className={`app-container ${isAuthenticated ? 'has-session' : ''}`}>
+        {!isAuthenticated ? (
           <div className="mcp-login-stage">
             <form onSubmit={handleLogin} className="mcp-login-glass">
               <div className="mcp-login-avatar-ring">
@@ -304,13 +396,34 @@ export default function App() {
               <h1 className="mcp-login-title">Admin Login</h1>
               <div className="field">
                 <label htmlFor="admin-email">E-mail</label>
-                <input id="admin-email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <input
+                  id="admin-email"
+                  type="email"
+                  required
+                  autoComplete="username"
+                  placeholder="seu@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
               </div>
               <div className="field">
                 <label htmlFor="admin-pass">Senha</label>
                 <div className="password-wrap">
-                  <input id="admin-pass" type={showPass ? 'text' : 'password'} required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                  <button type="button" className="pass-toggle" aria-label={showPass ? 'Ocultar senha' : 'Mostrar senha'} onClick={() => setShowPass((v) => !v)}>
+                  <input
+                    id="admin-pass"
+                    type={showPass ? 'text' : 'password'}
+                    required
+                    autoComplete="current-password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="pass-toggle"
+                    aria-label={showPass ? 'Ocultar senha' : 'Mostrar senha'}
+                    onClick={() => setShowPass((v) => !v)}
+                  >
                     {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
@@ -329,7 +442,7 @@ export default function App() {
                 <img src={AVATAR} alt={BRAND} className="brand-avatar" />
                 <div className="brand-text">
                   <h1 className="brand-title">{BRAND}</h1>
-                  <div className="brand-sub">{sessionEmail}{!isSB ? ' · demo' : ''}</div>
+                  <div className="brand-sub">{sessionEmail} · tempo real</div>
                 </div>
               </div>
 
@@ -374,6 +487,8 @@ export default function App() {
               </div>
             )}
 
+            {dataErr && <div className="err-banner" role="alert">{dataErr}</div>}
+
             {/* Slim Compact KPI Strip (maximizes calendar height!) */}
             <div className="kpi-strip">
               <div className="kpi-pill">
@@ -400,7 +515,7 @@ export default function App() {
                 <CalendarBoard
                   mode={view}
                   cursor={cursor}
-                  bookings={bookings}
+                  bookings={fBookings}
                   scheduleConfig={scheduleConfig}
                   isMobile={isMobile}
                   onChangeCursor={setCursor}
@@ -415,7 +530,7 @@ export default function App() {
                 <ScheduleSettings
                   value={scheduleConfig}
                   saving={savingConfig}
-                  isCloudConnected={isSB}
+                  isCloudConnected={true}
                   saveFeedback={configFeedback}
                   onSave={handleSaveScheduleConfig}
                 />
@@ -460,8 +575,8 @@ export default function App() {
                               </div>
                               <div className="row-card-actions" onClick={(e) => e.stopPropagation()}>
                                 <a href={waLink(b.guest_phone)} target="_blank" rel="noopener noreferrer" className="icon-btn" title="WhatsApp" aria-label="Abrir WhatsApp"><MessageCircle size={16} /></a>
-                                <button type="button" className="icon-btn" title="Confirmar" aria-label="Confirmar" onClick={() => void setRowStatus('minisite_bookings', b.id, 'confirmed')}><CheckCircle2 size={16} /></button>
-                                <button type="button" className="icon-btn" title="Cancelar" aria-label="Cancelar" onClick={() => void setRowStatus('minisite_bookings', b.id, 'cancelled')}><XCircle size={16} /></button>
+                                <button type="button" className="icon-btn" title="Confirmar" aria-label="Confirmar" onClick={() => void setRowStatus('booking', b.id, 'confirmed')}><CheckCircle2 size={16} /></button>
+                                <button type="button" className="icon-btn" title="Cancelar" aria-label="Cancelar" onClick={() => void setRowStatus('booking', b.id, 'cancelled')}><XCircle size={16} /></button>
                               </div>
                             </div>
                           );
@@ -487,8 +602,9 @@ export default function App() {
                               </div>
                               <div className="row-card-actions">
                                 <a href={waLink(l.phone)} target="_blank" rel="noopener noreferrer" className="icon-btn" title="WhatsApp" aria-label="Abrir WhatsApp"><MessageCircle size={16} /></a>
-                                <button type="button" className="icon-btn" title="Confirmar" aria-label="Confirmar" onClick={() => void setRowStatus('minisite_leads', l.id, 'confirmed')}><CheckCircle2 size={16} /></button>
-                                <button type="button" className="icon-btn" title="Cancelar" aria-label="Cancelar" onClick={() => void setRowStatus('minisite_leads', l.id, 'cancelled')}><XCircle size={16} /></button>
+                                <button type="button" className="icon-btn" title="Confirmar" aria-label="Confirmar" onClick={() => void setRowStatus('lead', l.id, 'confirmed')}><CheckCircle2 size={16} /></button>
+                                <button type="button" className="icon-btn" title="Cancelar" aria-label="Cancelar" onClick={() => void setRowStatus('lead', l.id, 'cancelled')}><XCircle size={16} /></button>
+                                <button type="button" className="icon-btn" title="Excluir" aria-label="Excluir" onClick={() => void deleteRow('lead', l.id)}><Trash2 size={15} /></button>
                               </div>
                             </div>
                           );
@@ -504,7 +620,7 @@ export default function App() {
       </div>
 
       {/* Mobile Bottom Tab Bar (Thumb Zone) */}
-      {sessionEmail && (
+      {isAuthenticated && (
         <nav className="mobile-tabbar" aria-label="Navegação principal">
           <button type="button" className={`mtab ${view === 'day' ? 'is-active' : ''}`} aria-current={view === 'day' ? 'page' : undefined} onClick={() => changeView('day')}>
             <Calendar size={20} />
@@ -563,13 +679,24 @@ export default function App() {
             </div>
 
             <div className="modal-actions-grid">
-              <button type="button" className="btn-ghost modal-action-btn" onClick={() => void setRowStatus('minisite_bookings', selected.id, 'confirmed')}><CheckCircle2 size={15} /> Confirmar</button>
-              <button type="button" className="btn-ghost modal-action-btn" onClick={() => void setRowStatus('minisite_bookings', selected.id, 'completed')}>Concluir</button>
-              <button type="button" className="btn-ghost modal-action-btn" onClick={() => void setRowStatus('minisite_bookings', selected.id, 'cancelled')}><XCircle size={15} /> Cancelar</button>
+              <button type="button" className="btn-ghost modal-action-btn" onClick={() => void setRowStatus('booking', selected.id, 'confirmed')}><CheckCircle2 size={15} /> Confirmar</button>
+              <button type="button" className="btn-ghost modal-action-btn" onClick={() => void setRowStatus('booking', selected.id, 'completed')}>Concluir</button>
+              <button type="button" className="btn-ghost modal-action-btn" onClick={() => void setRowStatus('booking', selected.id, 'cancelled')}><XCircle size={15} /> Cancelar</button>
             </div>
-            <a href={waLink(selected.guest_phone)} target="_blank" rel="noopener noreferrer" className="btn-primary modal-wa-btn">
-              <MessageCircle size={18} /> Abrir no WhatsApp
-            </a>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <a href={waLink(selected.guest_phone)} target="_blank" rel="noopener noreferrer" className="btn-primary modal-wa-btn" style={{ flex: 1 }}>
+                <MessageCircle size={18} /> Abrir no WhatsApp
+              </a>
+              <button
+                type="button"
+                className="btn-ghost"
+                aria-label="Excluir agendamento"
+                title="Excluir agendamento"
+                onClick={() => void deleteRow('booking', selected.id)}
+              >
+                <Trash2 size={16} />
+              </button>
+            </div>
           </div>
         </div>
       )}
